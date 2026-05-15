@@ -21,7 +21,13 @@ class CalificacionForm
                     ->schema([
                         Select::make('inscripcion_id')
                             ->label('Inscripción')
-                            ->relationship('inscripcion', 'id')
+                            ->relationship('inscripcion', 'id', fn ($query) => $query->with(['estudiante.persona', 'grupo.curso']))
+                            ->getOptionLabelFromRecordUsing(fn ($record) => sprintf(
+                                '%s %s — %s',
+                                $record->estudiante->persona->nombre ?? '',
+                                $record->estudiante->persona->apellido ?? '',
+                                $record->grupo->curso->nombre ?? ''
+                            ))
                             ->searchable()
                             ->preload()
                             ->required()

@@ -10,6 +10,8 @@ class ListColegios extends ListRecords
 {
     protected static string $resource = ColegioResource::class;
 
+    protected ?string $subheading = 'Instituciones educativas registradas';
+
     protected function getHeaderActions(): array
     {
         return [

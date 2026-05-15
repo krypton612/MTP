@@ -37,13 +37,14 @@ class UserForm
                 Select::make('persona_id')
                     ->label('Persona vinculada')
                     ->relationship('persona', 'nombre')
+                    ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} {$record->apellido} — CI: {$record->ci}")
                     ->searchable()
                     ->preload()
                     ->nullable(),
 
                 Select::make('estado_id')
                     ->label('Estado')
-                    ->relationship('estado', 'nombre')
+                    ->relationship('estado', 'nombre', fn ($query) => $query->where('tipo', 'usuario'))
                     ->searchable()
                     ->preload()
                     ->nullable(),

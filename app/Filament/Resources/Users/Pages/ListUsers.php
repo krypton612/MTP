@@ -10,6 +10,8 @@ class ListUsers extends ListRecords
 {
     protected static string $resource = UserResource::class;
 
+    protected ?string $subheading = 'Cuentas de acceso al sistema';
+
     protected function getHeaderActions(): array
     {
         return [

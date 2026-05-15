@@ -26,6 +26,11 @@ class CursoResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::BookOpen;
 
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['nombre', 'descripcion'];
+    }
+
     public static function form(Schema $schema): Schema
     {
         return CursoForm::configure($schema);

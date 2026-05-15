@@ -10,6 +10,8 @@ class ListCalificacions extends ListRecords
 {
     protected static string $resource = CalificacionResource::class;
 
+    protected ?string $subheading = 'Notas de estudiantes por período de evaluación';
+
     protected function getHeaderActions(): array
     {
         return [

@@ -10,6 +10,8 @@ class ListAnios extends ListRecords
 {
     protected static string $resource = AnioResource::class;
 
+    protected ?string $subheading = 'Años académicos del sistema';
+
     protected function getHeaderActions(): array
     {
         return [

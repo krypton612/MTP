@@ -10,6 +10,8 @@ class ListPreinscripcions extends ListRecords
 {
     protected static string $resource = PreinscripcionResource::class;
 
+    protected ?string $subheading = 'Solicitudes de ingreso pendientes de aprobación';
+
     protected function getHeaderActions(): array
     {
         return [

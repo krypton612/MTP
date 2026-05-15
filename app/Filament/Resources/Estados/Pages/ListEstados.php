@@ -10,6 +10,8 @@ class ListEstados extends ListRecords
 {
     protected static string $resource = EstadoResource::class;
 
+    protected ?string $subheading = 'Catálogo de estados del sistema';
+
     protected function getHeaderActions(): array
     {
         return [

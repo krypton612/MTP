@@ -26,6 +26,7 @@ class UsersTable
                 TextColumn::make('email')
                     ->label('Correo')
                     ->searchable()
+                    ->copyable()
                     ->sortable(),
                 TextColumn::make('persona.nombre')
                     ->label('Persona')

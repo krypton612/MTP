@@ -25,11 +25,15 @@ class EstudiantesTable
                     ->label('Estudiante')
                     ->searchable()
                     ->sortable()
+                    ->formatStateUsing(fn ($state, $record) => 
+                        trim(($record->persona?->nombre ?? '') . ' ' . ($record->persona?->apellido ?? ''))
+                    )
                     ->weight('bold')
                     ->description(fn ($record): ?string => $record->persona?->ci),
                 TextColumn::make('codigo')
                     ->label('Código')
                     ->searchable()
+                    ->copyable()
                     ->sortable()
                     ->prefix('📚 '),
                 TextColumn::make('carrera.nombre')
@@ -69,7 +73,7 @@ class EstudiantesTable
                     ->placeholder('Todas'),
                 SelectFilter::make('estado_id')
                     ->label('Filtrar por estado')
-                    ->relationship('estado', 'nombre')
+                    ->relationship('estado', 'nombre', fn ($query) => $query->where('tipo', 'estudiante'))
                     ->preload()
                     ->placeholder('Todos'),
                 TrashedFilter::make(),

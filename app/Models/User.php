@@ -52,7 +52,29 @@ class User extends Authenticatable implements FilamentUser
     #[Override]
     public function canAccessPanel(Panel $panel): bool
     {
+        
+        if (! $this->puedeIniciarSesion()) {
+            return false;
+        }
+
+        if ($panel->getId() === 'sistema') {
+            return $this->hasPermissionTo('AccessAdminPanel');
+        }
+
+        if ($panel->getId() === 'profesor') {
+            return $this->hasPermissionTo('AccessProfesorPanel');
+        }
+
+        if ($panel->getId() === 'estudiante') {
+            return $this->hasPermissionTo('AccessEstudiantePanel');
+        }
+
         return true;
     }
 
+    public function puedeIniciarSesion(): bool
+    {
+        return $this->estado()
+            ->where('nombre', 'Activo')->exists();
+    }
 }

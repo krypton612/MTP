@@ -63,6 +63,9 @@ class SistemaBaseSeeder extends Seeder
             ['nombre' => 'Pendiente',   'tipo' => 'preinscripcion','color' => 'warning','icono' => 'heroicon-o-clock'],
             ['nombre' => 'Aprobado',    'tipo' => 'preinscripcion','color' => 'success','icono' => 'heroicon-o-check'],
             ['nombre' => 'Rechazado',   'tipo' => 'preinscripcion','color' => 'danger', 'icono' => 'heroicon-o-x-circle'],
+            ['nombre' => 'Activo',      'tipo' => 'usuario',       'color' => 'success','icono' => 'heroicon-o-check-circle'],
+            ['nombre' => 'Inactivo',    'tipo' => 'usuario',       'color' => 'danger', 'icono' => 'heroicon-o-x-circle'],
+            ['nombre' => 'Suspendido',  'tipo' => 'usuario',       'color' => 'warning','icono' => 'heroicon-o-no-symbol'],
         ];
 
         $estados = [];
@@ -82,26 +85,30 @@ class SistemaBaseSeeder extends Seeder
 
         // ── Períodos ───────────────────────────────────────────────────────
         $periodo1 = Periodo::firstOrCreate(
-            ['nombre' => 'Primer Semestre 2026', 'anio_id' => $anio->id],
-            ['fecha_inicio' => '2026-02-02', 'fecha_fin' => '2026-06-26', 'activo' => true]
+            ['nombre' => 'Primer Trimestre 2026', 'anio_id' => $anio->id],
+            ['fecha_inicio' => '2026-02-02', 'fecha_fin' => '2026-04-24', 'activo' => true]
         );
         $periodo2 = Periodo::firstOrCreate(
-            ['nombre' => 'Segundo Semestre 2026', 'anio_id' => $anio->id],
-            ['fecha_inicio' => '2026-07-13', 'fecha_fin' => '2026-11-30', 'activo' => false]
+            ['nombre' => 'Segundo Trimestre 2026', 'anio_id' => $anio->id],
+            ['fecha_inicio' => '2026-04-27', 'fecha_fin' => '2026-07-24', 'activo' => false]
+        );
+        $periodo3 = Periodo::firstOrCreate(
+            ['nombre' => 'Tercer Trimestre 2026', 'anio_id' => $anio->id],
+            ['fecha_inicio' => '2026-07-27', 'fecha_fin' => '2026-11-30', 'activo' => false]
         );
 
         // ── Períodos de evaluación ─────────────────────────────────────────
         $pe1 = PeriodosEvaluacion::firstOrCreate(
-            ['nombre' => 'Primer Parcial', 'periodo_id' => $periodo1->id],
-            ['fecha_inicio' => '2026-02-02', 'fecha_fin' => '2026-03-27', 'porcentaje' => 30.00]
+            ['nombre' => 'Evaluación Trimestre 1', 'periodo_id' => $periodo1->id],
+            ['fecha_inicio' => '2026-02-02', 'fecha_fin' => '2026-04-24', 'porcentaje' => 33.33]
         );
         $pe2 = PeriodosEvaluacion::firstOrCreate(
-            ['nombre' => 'Segundo Parcial', 'periodo_id' => $periodo1->id],
-            ['fecha_inicio' => '2026-03-30', 'fecha_fin' => '2026-05-22', 'porcentaje' => 30.00]
+            ['nombre' => 'Evaluación Trimestre 2', 'periodo_id' => $periodo2->id],
+            ['fecha_inicio' => '2026-04-27', 'fecha_fin' => '2026-07-24', 'porcentaje' => 33.33]
         );
         $pe3 = PeriodosEvaluacion::firstOrCreate(
-            ['nombre' => 'Examen Final', 'periodo_id' => $periodo1->id],
-            ['fecha_inicio' => '2026-06-01', 'fecha_fin' => '2026-06-26', 'porcentaje' => 40.00]
+            ['nombre' => 'Evaluación Trimestre 3', 'periodo_id' => $periodo3->id],
+            ['fecha_inicio' => '2026-07-27', 'fecha_fin' => '2026-11-30', 'porcentaje' => 33.34]
         );
 
         // ── Carreras ───────────────────────────────────────────────────────
@@ -141,7 +148,7 @@ class SistemaBaseSeeder extends Seeder
         CursoPlan::firstOrCreate(['plan_curricular_id' => $plan->id, 'curso_id' => $cursoRedes->id], ['semestre' => 1, 'obligatorio' => true]);
         CursoPlan::firstOrCreate(['plan_curricular_id' => $plan->id, 'curso_id' => $cursoProg->id],  ['semestre' => 1, 'obligatorio' => true]);
         CursoPlan::firstOrCreate(['plan_curricular_id' => $plan->id, 'curso_id' => $cursoSO->id],   ['semestre' => 2, 'obligatorio' => true]);
-        CursoPlan::firstOrCreate(['plan_curricular_id' => $plan->id, 'curso_id' => $cursoDB->id],   ['semestre' => 2, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $plan->id, 'curso_id' => $cursoDB->id],   ['semestre' => 3, 'obligatorio' => true]);
 
         // ── Aulas ──────────────────────────────────────────────────────────
         $aula1 = Aula::firstOrCreate(
@@ -414,8 +421,8 @@ class SistemaBaseSeeder extends Seeder
         $this->command->line('  • Roles: 3 (super_admin, Profesor, Estudiante)');
         $this->command->line('  • Colegio: 1 | Aulas: 2');
         $this->command->line('  • Carreras: 2 | Cursos: 4 | Planes: 1');
-        $this->command->line('  • Año académico: 1 | Períodos: 2 | Períodos de evaluación: 3');
-        $this->command->line('  • Estados: 16 (por tipo: estudiante, profesor, inscripción, grupo, preinscripción)');
+        $this->command->line('  • Año académico: 1 | Períodos: 3 (trimestres) | Períodos de evaluación: 3');
+        $this->command->line('  • Estados: 19 (por tipo: estudiante, profesor, inscripción, grupo, preinscripción, usuario)');
         $this->command->line('  • Usuarios: 5 (1 admin, 2 profesores, 2 estudiantes)');
         $this->command->line('  • Grupos: 2 | Horarios: 4');
         $this->command->line('  • Inscripciones: 2 | Calificaciones: 4');

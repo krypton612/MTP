@@ -2,12 +2,14 @@
 
 namespace App\Filament\Resources\Personas\Tables;
 
+use App\Filament\Imports\PersonaImporter;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\ForceDeleteBulkAction;
+use Filament\Actions\ImportAction;
 use Filament\Actions\RestoreAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Tables\Columns\TextColumn;
@@ -92,6 +94,9 @@ class PersonasTable
                 ]),
             ])
             ->toolbarActions([
+                ImportAction::make()
+                    ->importer(PersonaImporter::class)
+                    ->label('Importar personas'),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                     ForceDeleteBulkAction::make(),

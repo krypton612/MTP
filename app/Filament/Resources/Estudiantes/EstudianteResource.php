@@ -28,6 +28,11 @@ class EstudianteResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUser;
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::User;
 
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['codigo', 'persona.nombre', 'persona.apellido', 'persona.ci'];
+    }
+
     public static function form(Schema $schema): Schema
     {
         return EstudianteForm::configure($schema);

@@ -10,7 +10,9 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -27,6 +29,19 @@ class PeriodosRelationManager extends RelationManager
                 TextInput::make('nombre')
                     ->required()
                     ->maxLength(255),
+                DatePicker::make('fecha_inicio')
+                    ->label('Fecha inicio')
+                    ->required()
+                    ->displayFormat('d/m/Y')
+                    ->native(false),
+                DatePicker::make('fecha_fin')
+                    ->label('Fecha fin')
+                    ->required()
+                    ->displayFormat('d/m/Y')
+                    ->native(false),
+                Toggle::make('activo')
+                    ->label('Activo')
+                    ->default(true),
             ]);
     }
 

@@ -24,6 +24,7 @@ class ProfesorForm
                                     Select::make('persona_id')
                                         ->label('Persona')
                                         ->relationship('persona', 'nombre')
+                                        ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} {$record->apellido} — CI: {$record->ci}")
                                         ->searchable()
                                         ->preload()
                                         ->required()
@@ -58,7 +59,7 @@ class ProfesorForm
                                 ->schema([
                                     Select::make('estado_id')
                                         ->label('Estado del docente')
-                                        ->relationship('estado', 'nombre')
+                                        ->relationship('estado', 'nombre', fn ($query) => $query->where('tipo', 'profesor'))
                                         ->searchable()
                                         ->preload()
                                         ->required()
@@ -66,7 +67,9 @@ class ProfesorForm
                                         ->columnSpanFull(),
                                 ]),
                         ]),
-                ])->skippable(),
+                ])
+                ->columnSpanFull()
+                ->skippable(),
             ]);
     }
 }

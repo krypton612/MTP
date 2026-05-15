@@ -54,6 +54,7 @@ class ProfesorPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->databaseNotifications()
             ->plugins([
                 FilamentShieldPlugin::make()->navigationGroup('Roles y permisos') ,     
                 GlobalSearchModalPlugin::make()

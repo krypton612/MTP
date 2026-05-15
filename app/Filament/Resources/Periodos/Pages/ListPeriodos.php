@@ -10,6 +10,8 @@ class ListPeriodos extends ListRecords
 {
     protected static string $resource = PeriodoResource::class;
 
+    protected ?string $subheading = 'Semestres y trimestres del año académico';
+
     protected function getHeaderActions(): array
     {
         return [

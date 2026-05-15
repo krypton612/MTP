@@ -12,6 +12,7 @@ use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\TimePicker;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -31,15 +32,29 @@ class GrupoAulasRelationManager extends RelationManager
                     ->searchable()
                     ->preload()
                     ->required(),
-                TextInput::make('dia_semana')
+                Select::make('dia_semana')
                     ->label('Día de la semana')
-                    ->required(),
-                TextInput::make('hora_inicio')
-                    ->label('Hora de inicio')
-                    ->required(),
-                TextInput::make('hora_fin')
-                    ->label('Hora de fin')
-                    ->required(),
+                    ->options([
+                        'Lunes'     => 'Lunes',
+                        'Martes'    => 'Martes',
+                        'Miércoles' => 'Miércoles',
+                        'Jueves'    => 'Jueves',
+                        'Viernes'   => 'Viernes',
+                        'Sábado'    => 'Sábado',
+                        'Domingo'   => 'Domingo',
+                    ])
+                    ->required()
+                    ->native(false),
+                TimePicker::make('hora_inicio')
+                    ->label('Hora inicio')
+                    ->required()
+                    ->seconds(false)
+                    ->native(false),
+                TimePicker::make('hora_fin')
+                    ->label('Hora fin')
+                    ->required()
+                    ->seconds(false)
+                    ->native(false),
             ]);
     }
 

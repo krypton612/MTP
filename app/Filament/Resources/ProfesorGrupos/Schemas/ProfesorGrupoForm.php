@@ -20,7 +20,8 @@ class ProfesorGrupoForm
                     ->schema([
                         Select::make('profesor_id')
                             ->label('Docente')
-                            ->relationship('profesor', 'id')
+                            ->relationship('profesor', 'titulo')
+                            ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->persona->nombre} {$record->persona->apellido}")
                             ->searchable()
                             ->preload()
                             ->required()

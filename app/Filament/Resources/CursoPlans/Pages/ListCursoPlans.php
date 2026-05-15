@@ -10,6 +10,8 @@ class ListCursoPlans extends ListRecords
 {
     protected static string $resource = CursoPlanResource::class;
 
+    protected ?string $subheading = 'Cursos asignados a planes curriculares por semestre';
+
     protected function getHeaderActions(): array
     {
         return [

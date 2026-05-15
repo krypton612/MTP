@@ -10,6 +10,8 @@ class ListCursos extends ListRecords
 {
     protected static string $resource = CursoResource::class;
 
+    protected ?string $subheading = 'Materias y asignaturas de las carreras';
+
     protected function getHeaderActions(): array
     {
         return [

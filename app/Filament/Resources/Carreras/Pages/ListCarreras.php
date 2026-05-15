@@ -10,6 +10,8 @@ class ListCarreras extends ListRecords
 {
     protected static string $resource = CarreraResource::class;
 
+    protected ?string $subheading = 'Programas académicos ofrecidos por el colegio';
+
     protected function getHeaderActions(): array
     {
         return [

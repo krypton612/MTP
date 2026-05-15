@@ -27,6 +27,11 @@ class ProfesorResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserCircle;
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::UserCircle;
 
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['titulo', 'especialidad', 'persona.nombre', 'persona.apellido', 'persona.ci'];
+    }
+
     public static function form(Schema $schema): Schema
     {
         return ProfesorForm::configure($schema);

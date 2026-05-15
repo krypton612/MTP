@@ -28,6 +28,11 @@ class GrupoResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::UserGroup;
 
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['nombre', 'curso.nombre'];
+    }
+
     public static function form(Schema $schema): Schema
     {
         return GrupoForm::configure($schema);

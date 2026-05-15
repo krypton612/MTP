@@ -64,7 +64,7 @@ class InscripcionProduccionsTable
                     ->placeholder('Todos'),
                 SelectFilter::make('estado_id')
                     ->label('Filtrar por estado')
-                    ->relationship('estado', 'nombre')
+                    ->relationship('estado', 'nombre', fn ($query) => $query->where('tipo', 'inscripcion'))
                     ->preload()
                     ->placeholder('Todos'),
                 TrashedFilter::make(),

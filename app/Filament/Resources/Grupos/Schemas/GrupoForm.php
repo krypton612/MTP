@@ -56,7 +56,7 @@ class GrupoForm
                                     ->prefix('👥'),
                                 Select::make('estado_id')
                                     ->label('Estado')
-                                    ->relationship('estado', 'nombre')
+                                    ->relationship('estado', 'nombre', fn ($query) => $query->where('tipo', 'grupo'))
                                     ->searchable()
                                     ->preload()
                                     ->required()

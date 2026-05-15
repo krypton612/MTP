@@ -25,6 +25,7 @@ class PreinscripcionForm
                                     Select::make('persona_id')
                                         ->label('Persona')
                                         ->relationship('persona', 'nombre')
+                                        ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} {$record->apellido} — CI: {$record->ci}")
                                         ->searchable()
                                         ->preload()
                                         ->required()
@@ -52,10 +53,19 @@ class PreinscripcionForm
                                         ->native(false)
                                         ->columnSpanFull(),
                                     Select::make('anio_id')
-                                        ->label('Año')
+                                        ->label('Año académico')
                                         ->relationship('anio', 'nombre')
                                         ->searchable()
                                         ->preload()
+                                        ->required()
+                                        ->native(false),
+                                    Select::make('anio_estudio')
+                                        ->label('Año de estudio')
+                                        ->options([
+                                            1 => 'Primer Año',
+                                            2 => 'Segundo Año',
+                                            3 => 'Tercer Año',
+                                        ])
                                         ->required()
                                         ->native(false),
                                 ]),
@@ -68,7 +78,7 @@ class PreinscripcionForm
                                 ->schema([
                                     Select::make('estado_id')
                                         ->label('Estado')
-                                        ->relationship('estado', 'nombre')
+                                        ->relationship('estado', 'nombre', fn ($query) => $query->where('tipo', 'preinscripcion'))
                                         ->searchable()
                                         ->preload()
                                         ->required()
@@ -83,7 +93,9 @@ class PreinscripcionForm
                                         ->placeholder('Observaciones o comentarios sobre la preinscripción...'),
                                 ]),
                         ]),
-                ])->skippable(),
+                ])
+                ->columnSpanFull()
+                ->skippable(),
             ]);
     }
 }

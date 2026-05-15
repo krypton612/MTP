@@ -10,6 +10,8 @@ class ListProfesorGrupos extends ListRecords
 {
     protected static string $resource = ProfesorGrupoResource::class;
 
+    protected ?string $subheading = 'Asignaciones de docentes a grupos';
+
     protected function getHeaderActions(): array
     {
         return [

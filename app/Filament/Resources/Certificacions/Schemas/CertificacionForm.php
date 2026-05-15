@@ -22,7 +22,8 @@ class CertificacionForm
                     ->schema([
                         Select::make('estudiante_id')
                             ->label('Estudiante')
-                            ->relationship('estudiante', 'codigo')
+                            ->relationship('estudiante', 'codigo', fn ($query) => $query->with('persona'))
+                            ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->codigo} — {$record->persona->nombre} {$record->persona->apellido}")
                             ->searchable()
                             ->preload()
                             ->required()
@@ -36,9 +37,10 @@ class CertificacionForm
                             ->native(false),
                         TextInput::make('codigo')
                             ->label('Código del certificado')
-                            ->required()
-                            ->maxLength(255)
-                            ->placeholder('Ej: CERT-2024-001'),
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->hiddenOn('create')
+                            ->placeholder('Se genera automáticamente'),
                         DatePicker::make('fecha_emision')
                             ->label('Fecha de emisión')
                             ->required()

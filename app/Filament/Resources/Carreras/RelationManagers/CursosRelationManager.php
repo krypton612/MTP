@@ -10,6 +10,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
@@ -27,6 +28,17 @@ class CursosRelationManager extends RelationManager
                 TextInput::make('nombre')
                     ->required()
                     ->maxLength(255),
+                Textarea::make('descripcion')
+                    ->label('Descripción')
+                    ->nullable()
+                    ->rows(2)
+                    ->columnSpanFull(),
+                TextInput::make('creditos')
+                    ->label('Créditos')
+                    ->numeric()
+                    ->minValue(1)
+                    ->maxValue(20)
+                    ->default(4),
             ]);
     }
 

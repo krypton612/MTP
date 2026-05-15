@@ -10,6 +10,8 @@ class ListCertificacions extends ListRecords
 {
     protected static string $resource = CertificacionResource::class;
 
+    protected ?string $subheading = 'Certificados emitidos a estudiantes';
+
     protected function getHeaderActions(): array
     {
         return [

@@ -10,6 +10,8 @@ class ListPeriodosEvaluacions extends ListRecords
 {
     protected static string $resource = PeriodosEvaluacionResource::class;
 
+    protected ?string $subheading = 'Parciales y cortes de evaluación por período';
+
     protected function getHeaderActions(): array
     {
         return [

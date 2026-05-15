@@ -21,7 +21,8 @@ class GrupoAulaForm
                     ->schema([
                         Select::make('grupo_id')
                             ->label('Grupo')
-                            ->relationship('grupo', 'nombre')
+                            ->relationship('grupo', 'nombre', fn ($query) => $query->with('curso'))
+                            ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} — {$record->curso->nombre}")
                             ->searchable()
                             ->preload()
                             ->required()
@@ -39,11 +40,19 @@ class GrupoAulaForm
                     ->icon('heroicon-o-clock')
                     ->columns(3)
                     ->schema([
-                        TextInput::make('dia_semana')
+                        Select::make('dia_semana')
                             ->label('Día de la semana')
+                            ->options([
+                                'Lunes'     => 'Lunes',
+                                'Martes'    => 'Martes',
+                                'Miércoles' => 'Miércoles',
+                                'Jueves'    => 'Jueves',
+                                'Viernes'   => 'Viernes',
+                                'Sábado'    => 'Sábado',
+                                'Domingo'   => 'Domingo',
+                            ])
                             ->required()
-                            ->maxLength(255)
-                            ->placeholder('Ej: Lunes, Martes'),
+                            ->native(false),
                         TimePicker::make('hora_inicio')
                             ->label('Hora de inicio')
                             ->required()

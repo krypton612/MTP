@@ -26,6 +26,11 @@ class PersonaResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedIdentification;
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::Identification;
 
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['nombre', 'apellido', 'ci', 'email'];
+    }
+
     public static function form(Schema $schema): Schema
     {
         return PersonaForm::configure($schema);

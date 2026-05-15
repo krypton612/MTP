@@ -10,6 +10,8 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
@@ -24,9 +26,23 @@ class CertificacionesRelationManager extends RelationManager
     {
         return $schema
             ->components([
-                TextInput::make('codigo')
+                Select::make('curso_id')
+                    ->label('Curso')
+                    ->relationship('curso', 'nombre')
+                    ->searchable()
+                    ->preload()
                     ->required()
-                    ->maxLength(255),
+                    ->native(false),
+                DatePicker::make('fecha_emision')
+                    ->label('Fecha de emisión')
+                    ->required()
+                    ->displayFormat('d/m/Y')
+                    ->native(false),
+                TextInput::make('url_documento')
+                    ->label('URL del documento')
+                    ->nullable()
+                    ->url()
+                    ->maxLength(500),
             ]);
     }
 

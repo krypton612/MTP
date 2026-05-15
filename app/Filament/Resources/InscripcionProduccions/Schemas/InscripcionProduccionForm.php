@@ -24,7 +24,8 @@ class InscripcionProduccionForm
                                 ->schema([
                                     Select::make('estudiante_id')
                                         ->label('Estudiante')
-                                        ->relationship('estudiante', 'codigo')
+                                        ->relationship('estudiante', 'codigo', fn ($query) => $query->with('persona'))
+                                        ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->codigo} — {$record->persona->nombre} {$record->persona->apellido}")
                                         ->searchable()
                                         ->preload()
                                         ->required()
@@ -61,7 +62,7 @@ class InscripcionProduccionForm
                                 ->schema([
                                     Select::make('estado_id')
                                         ->label('Estado')
-                                        ->relationship('estado', 'nombre')
+                                        ->relationship('estado', 'nombre', fn ($query) => $query->where('tipo', 'inscripcion'))
                                         ->searchable()
                                         ->preload()
                                         ->required()

@@ -10,6 +10,8 @@ class ListGrupos extends ListRecords
 {
     protected static string $resource = GrupoResource::class;
 
+    protected ?string $subheading = 'Secciones de cursos por período académico';
+
     protected function getHeaderActions(): array
     {
         return [

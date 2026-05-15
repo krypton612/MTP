@@ -10,7 +10,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Select;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -24,9 +24,23 @@ class ProfesorGruposRelationManager extends RelationManager
     {
         return $schema
             ->components([
-                TextInput::make('rol')
+                Select::make('grupo_id')
+                    ->label('Grupo')
+                    ->relationship('grupo', 'nombre')
+                    ->searchable()
+                    ->preload()
                     ->required()
-                    ->maxLength(255),
+                    ->native(false),
+                Select::make('rol')
+                    ->label('Rol')
+                    ->options([
+                        'titular'  => 'Titular',
+                        'auxiliar' => 'Auxiliar',
+                        'suplente' => 'Suplente',
+                    ])
+                    ->default('titular')
+                    ->required()
+                    ->native(false),
             ]);
     }
 

@@ -10,6 +10,8 @@ class ListPlanCurriculars extends ListRecords
 {
     protected static string $resource = PlanCurricularResource::class;
 
+    protected ?string $subheading = 'Planes de estudio por carrera y año académico';
+
     protected function getHeaderActions(): array
     {
         return [

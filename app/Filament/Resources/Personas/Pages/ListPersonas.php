@@ -10,6 +10,8 @@ class ListPersonas extends ListRecords
 {
     protected static string $resource = PersonaResource::class;
 
+    protected ?string $subheading = 'Datos personales de estudiantes, profesores y usuarios';
+
     protected function getHeaderActions(): array
     {
         return [

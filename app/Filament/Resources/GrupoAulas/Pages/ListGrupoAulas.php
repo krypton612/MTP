@@ -10,6 +10,8 @@ class ListGrupoAulas extends ListRecords
 {
     protected static string $resource = GrupoAulaResource::class;
 
+    protected ?string $subheading = 'Horarios de grupos en aulas específicas';
+
     protected function getHeaderActions(): array
     {
         return [

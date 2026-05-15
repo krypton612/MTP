@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Estudiantes\RelationManagers;
 
+use App\Models\InscripcionProduccion;
 use Filament\Actions\AssociateAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
@@ -13,6 +14,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -28,18 +30,22 @@ class InscripcionesRelationManager extends RelationManager
             ->components([
                 Select::make('grupo_id')
                     ->label('Grupo')
-                    ->relationship('grupo', 'nombre')
+                    ->relationship('grupo', 'nombre', fn ($query) => $query->with('curso'))
+                    ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} — {$record->curso->nombre}")
                     ->searchable()
                     ->preload()
-                    ->required(),
+                    ->required()
+                    ->native(false),
                 DatePicker::make('fecha_inscripcion')
                     ->label('Fecha de inscripción')
                     ->required(),
                 Select::make('estado_id')
                     ->label('Estado')
-                    ->relationship('estado', 'nombre')
+                    ->relationship('estado', 'nombre', fn ($query) => $query->where('tipo', 'inscripcion'))
                     ->searchable()
-                    ->required(),
+                    ->preload()
+                    ->required()
+                    ->native(false),
                 Textarea::make('observacion')
                     ->label('Observación')
                     ->maxLength(500),
@@ -69,7 +75,23 @@ class InscripcionesRelationManager extends RelationManager
                 //
             ])
             ->headerActions([
-                CreateAction::make(),
+                CreateAction::make()
+                    ->before(function (array $data): void {
+                        $estudianteId = $this->getOwnerRecord()->getKey();
+
+                        if (InscripcionProduccion::where([
+                            'estudiante_id' => $estudianteId,
+                            'grupo_id'      => $data['grupo_id'],
+                        ])->exists()) {
+                            Notification::make()
+                                ->title('Inscripción duplicada')
+                                ->body('El estudiante ya está inscrito en este grupo.')
+                                ->danger()
+                                ->send();
+
+                            $this->halt();
+                        }
+                    }),
                 AssociateAction::make(),
             ])
             ->recordActions([

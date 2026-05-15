@@ -10,6 +10,8 @@ class ListAulas extends ListRecords
 {
     protected static string $resource = AulaResource::class;
 
+    protected ?string $subheading = 'Salones y espacios físicos disponibles';
+
     protected function getHeaderActions(): array
     {
         return [

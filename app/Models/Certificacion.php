@@ -26,6 +26,21 @@ class Certificacion extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::creating(function (Certificacion $certificacion) {
+            if (empty($certificacion->codigo)) {
+                $year = now()->year;
+                $seq  = static::withTrashed()->whereYear('created_at', $year)->count() + 1;
+                do {
+                    $codigo = 'CERT-' . $year . '-' . str_pad($seq, 4, '0', STR_PAD_LEFT);
+                    $seq++;
+                } while (static::withTrashed()->where('codigo', $codigo)->exists());
+                $certificacion->codigo = $codigo;
+            }
+        });
+    }
+
     public function estudiante(): BelongsTo
     {
         return $this->belongsTo(Estudiante::class);

@@ -10,6 +10,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
@@ -27,6 +28,24 @@ class PeriodosEvaluacionRelationManager extends RelationManager
                 TextInput::make('nombre')
                     ->required()
                     ->maxLength(255),
+                DatePicker::make('fecha_inicio')
+                    ->label('Fecha inicio')
+                    ->required()
+                    ->displayFormat('d/m/Y')
+                    ->native(false),
+                DatePicker::make('fecha_fin')
+                    ->label('Fecha fin')
+                    ->required()
+                    ->displayFormat('d/m/Y')
+                    ->native(false),
+                TextInput::make('porcentaje')
+                    ->label('Porcentaje (%)')
+                    ->required()
+                    ->numeric()
+                    ->minValue(0)
+                    ->maxValue(100)
+                    ->step(0.01)
+                    ->suffix('%'),
             ]);
     }
 

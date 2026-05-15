@@ -18,12 +18,14 @@ class Preinscripcion extends Model
         'fecha_solicitud',
         'estado_id',
         'observacion',
+        'anio_estudio',
     ];
 
     protected function casts(): array
     {
         return [
             'fecha_solicitud' => 'date',
+            'anio_estudio'    => 'integer',
         ];
     }
 

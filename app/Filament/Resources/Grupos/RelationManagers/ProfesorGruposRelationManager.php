@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Grupos\RelationManagers;
 
+use Dom\Text;
 use Filament\Actions\AssociateAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
@@ -10,7 +11,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Select;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -24,9 +25,24 @@ class ProfesorGruposRelationManager extends RelationManager
     {
         return $schema
             ->components([
-                TextInput::make('rol')
+                Select::make('profesor_id')
+                    ->label('Docente')
+                    ->relationship('profesor', 'titulo')
+                    ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->persona->nombre} {$record->persona->apellido}")
+                    ->searchable()
+                    ->preload()
                     ->required()
-                    ->maxLength(255),
+                    ->native(false),
+                Select::make('rol')
+                    ->label('Rol')
+                    ->options([
+                        'titular'  => 'Titular',
+                        'auxiliar' => 'Auxiliar',
+                        'suplente' => 'Suplente',
+                    ])
+                    ->default('titular')
+                    ->required()
+                    ->native(false),
             ]);
     }
 
@@ -35,6 +51,18 @@ class ProfesorGruposRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('rol')
             ->columns([
+                TextColumn::make('profesor.persona.nombre')
+                    ->label('Nombre del docente')
+                    ->searchable(),
+
+                TextColumn::make('profesor.persona.apellido')
+                    ->label('Apellido del docente')
+                    ->searchable(),
+                
+                TextColumn::make('profesor.titulo')
+                    ->label('Título académico')
+                    ->searchable(),
+
                 TextColumn::make('rol')
                     ->searchable(),
             ])

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\InscripcionProduccions\RelationManagers;
 
+use App\Models\Calificacion;
 use Filament\Actions\AssociateAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
@@ -10,7 +11,10 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -24,9 +28,26 @@ class CalificacionesRelationManager extends RelationManager
     {
         return $schema
             ->components([
-                TextInput::make('valor')
+                Select::make('periodo_evaluacion_id')
+                    ->label('Período de evaluación')
+                    ->relationship('periodoEvaluacion', 'nombre')
+                    ->searchable()
+                    ->preload()
                     ->required()
-                    ->maxLength(255),
+                    ->native(false),
+                TextInput::make('valor')
+                    ->label('Nota')
+                    ->required()
+                    ->numeric()
+                    ->minValue(0)
+                    ->maxValue(100)
+                    ->step(0.01)
+                    ->suffix('/100'),
+                Textarea::make('observacion')
+                    ->label('Observación')
+                    ->nullable()
+                    ->rows(2)
+                    ->maxLength(500),
             ]);
     }
 
@@ -42,7 +63,23 @@ class CalificacionesRelationManager extends RelationManager
                 //
             ])
             ->headerActions([
-                CreateAction::make(),
+                CreateAction::make()
+                    ->before(function (array $data): void {
+                        $inscripcionId = $this->getOwnerRecord()->getKey();
+
+                        if (Calificacion::where([
+                            'inscripcion_id'        => $inscripcionId,
+                            'periodo_evaluacion_id' => $data['periodo_evaluacion_id'],
+                        ])->exists()) {
+                            Notification::make()
+                                ->title('Calificación duplicada')
+                                ->body('Ya existe una calificación para este período de evaluación.')
+                                ->danger()
+                                ->send();
+
+                            $this->halt();
+                        }
+                    }),
                 AssociateAction::make(),
             ])
             ->recordActions([

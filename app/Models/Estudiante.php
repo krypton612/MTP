@@ -18,6 +18,8 @@ class Estudiante extends Model
         'codigo',
         'anio_ingreso',
         'estado_id',
+        'colegio_origen',
+        'anio_estudio',
     ];
 
     protected function casts(): array
@@ -25,6 +27,21 @@ class Estudiante extends Model
         return [
             'anio_ingreso' => 'integer',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Estudiante $estudiante) {
+            if (empty($estudiante->codigo)) {
+                $year = now()->year;
+                $seq  = static::withTrashed()->whereYear('created_at', $year)->count() + 1;
+                do {
+                    $codigo = 'EST-' . $year . '-' . str_pad($seq, 4, '0', STR_PAD_LEFT);
+                    $seq++;
+                } while (static::withTrashed()->where('codigo', $codigo)->exists());
+                $estudiante->codigo = $codigo;
+            }
+        });
     }
 
     public function persona(): BelongsTo

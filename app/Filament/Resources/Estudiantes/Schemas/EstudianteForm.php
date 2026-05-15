@@ -24,6 +24,7 @@ class EstudianteForm
                                     Select::make('persona_id')
                                         ->label('Persona')
                                         ->relationship('persona', 'nombre')
+                                        ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} {$record->apellido} — CI: {$record->ci}")
                                         ->searchable()
                                         ->preload()
                                         ->required()
@@ -31,9 +32,10 @@ class EstudianteForm
                                         ->columnSpanFull(),
                                     TextInput::make('codigo')
                                         ->label('Código de estudiante')
-                                        ->required()
-                                        ->maxLength(50)
-                                        ->placeholder('Ej: EST-2024-001'),
+                                        ->disabled()
+                                        ->dehydrated(false)
+                                        ->hiddenOn('create')
+                                        ->placeholder('Se genera automáticamente'),
                                     TextInput::make('anio_ingreso')
                                         ->label('Año de ingreso')
                                         ->required()
@@ -56,6 +58,19 @@ class EstudianteForm
                                         ->required()
                                         ->native(false)
                                         ->columnSpanFull(),
+                                    Select::make('anio_estudio')
+                                        ->label('Año de estudio')
+                                        ->options([
+                                            1 => 'Primer Año',
+                                            2 => 'Segundo Año',
+                                            3 => 'Tercer Año',
+                                        ])
+                                        ->nullable()
+                                        ->native(false),
+                                    TextInput::make('colegio_origen')
+                                        ->label('Colegio de origen')
+                                        ->nullable()
+                                        ->maxLength(255),
                                 ]),
                         ]),
                     Wizard\Step::make('Estado')
@@ -66,7 +81,7 @@ class EstudianteForm
                                 ->schema([
                                     Select::make('estado_id')
                                         ->label('Estado del estudiante')
-                                        ->relationship('estado', 'nombre')
+                                        ->relationship('estado', 'nombre', fn ($query) => $query->where('tipo', 'estudiante'))
                                         ->searchable()
                                         ->preload()
                                         ->required()
@@ -74,7 +89,9 @@ class EstudianteForm
                                         ->columnSpanFull(),
                                 ]),
                         ]),
-                ])->skippable(),
+                ])
+                ->columnSpanFull()
+                ->skippable(),
             ]);
     }
 }
