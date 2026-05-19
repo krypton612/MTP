@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\Cursos\Schemas;
 
 use Filament\Forms\Components\Select;
+use App\Filament\Actions\AiGenerateAction;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Components\Tabs;
@@ -25,13 +27,13 @@ class CursoForm
                                     ->required()
                                     ->maxLength(255)
                                     ->placeholder('Ej: Programación Web'),
-                                Textarea::make('descripcion')
+                                MarkdownEditor::make('descripcion')
                                     ->label('Descripción')
                                     ->nullable()
-                                    ->rows(3)
-                                    ->autosize()
                                     ->columnSpanFull()
-                                    ->placeholder('Descripción del curso y objetivos...'),
+                                    ->hintActions([
+                                        AiGenerateAction::forField('descripcion', 'descripción del curso', 'Ej: Descripción del curso de Programación Web, contenidos y objetivos de aprendizaje...'),
+                                    ]),
                                 TextInput::make('creditos')
                                     ->label('Créditos')
                                     ->required()

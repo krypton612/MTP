@@ -11,9 +11,10 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
+use App\Filament\Actions\AiGenerateAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
@@ -46,9 +47,13 @@ class InscripcionesRelationManager extends RelationManager
                     ->preload()
                     ->required()
                     ->native(false),
-                Textarea::make('observacion')
+                MarkdownEditor::make('observacion')
                     ->label('Observación')
-                    ->maxLength(500),
+                    ->nullable()
+                    ->columnSpanFull()
+                    ->hintActions([
+                        AiGenerateAction::forField('observacion', 'observación de inscripción', 'Ej: Observaciones sobre la inscripción de este estudiante...'),
+                    ]),
             ]);
     }
 

@@ -11,8 +11,9 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
+use App\Filament\Actions\AiGenerateAction;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -43,11 +44,13 @@ class CalificacionesRelationManager extends RelationManager
                     ->maxValue(100)
                     ->step(0.01)
                     ->suffix('/100'),
-                Textarea::make('observacion')
+                MarkdownEditor::make('observacion')
                     ->label('Observación')
                     ->nullable()
-                    ->rows(2)
-                    ->maxLength(500),
+                    ->columnSpanFull()
+                    ->hintActions([
+                        AiGenerateAction::forField('observacion', 'observación de calificación', 'Ej: Observaciones sobre el desempeño del estudiante en este período de evaluación...'),
+                    ]),
             ]);
     }
 

@@ -24,48 +24,60 @@ use App\Models\ProfesorGrupo;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 class SistemaBaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // ── Roles ──────────────────────────────────────────────────────────
-        $roleSuperAdmin  = Role::firstOrCreate(['name' => 'super_admin',  'guard_name' => 'web']);
-        $roleProfesor    = Role::firstOrCreate(['name' => 'Profesor',     'guard_name' => 'web']);
-        $roleEstudiante  = Role::firstOrCreate(['name' => 'Estudiante',   'guard_name' => 'web']);
+        // ── Permisos de acceso a paneles ───────────────────────────────────────
+        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // ── Colegio ────────────────────────────────────────────────────────
+        $permAdmin     = Permission::firstOrCreate(['name' => 'AccessAdminPanel',     'guard_name' => 'web']);
+        $permProfesor  = Permission::firstOrCreate(['name' => 'AccessProfesorPanel',  'guard_name' => 'web']);
+        $permEstudiant = Permission::firstOrCreate(['name' => 'AccessEstudiantePanel','guard_name' => 'web']);
+
+        // ── Roles ──────────────────────────────────────────────────────────────
+        $roleSuperAdmin = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
+        $roleProfesor   = Role::firstOrCreate(['name' => 'Profesor',    'guard_name' => 'web']);
+        $roleEstudiante = Role::firstOrCreate(['name' => 'Estudiante',  'guard_name' => 'web']);
+
+        $roleSuperAdmin->givePermissionTo($permAdmin);
+        $roleProfesor->givePermissionTo($permProfesor);
+        $roleEstudiante->givePermissionTo($permEstudiant);
+
+        // ── Colegio ────────────────────────────────────────────────────────────
         $colegio = Colegio::firstOrCreate(
             ['nombre' => 'Colegio Técnico MTP'],
             [
-                'direccion' => 'Av. Principal 123, La Paz',
-                'telefono'  => '2-2222222',
+                'direccion' => 'Av. Mariscal Santa Cruz 1234, La Paz',
+                'telefono'  => '2-2345678',
                 'email'     => 'info@mtp.edu.bo',
             ]
         );
 
-        // ── Estados ────────────────────────────────────────────────────────
+        // ── Estados ────────────────────────────────────────────────────────────
         $estadosData = [
-            ['nombre' => 'Activo',      'tipo' => 'estudiante', 'color' => 'success', 'icono' => 'heroicon-o-check-circle'],
-            ['nombre' => 'Inactivo',    'tipo' => 'estudiante', 'color' => 'danger',  'icono' => 'heroicon-o-x-circle'],
-            ['nombre' => 'Egresado',    'tipo' => 'estudiante', 'color' => 'info',    'icono' => 'heroicon-o-academic-cap'],
-            ['nombre' => 'Activo',      'tipo' => 'profesor',   'color' => 'success', 'icono' => 'heroicon-o-check-circle'],
-            ['nombre' => 'Inactivo',    'tipo' => 'profesor',   'color' => 'danger',  'icono' => 'heroicon-o-x-circle'],
-            ['nombre' => 'Inscrito',    'tipo' => 'inscripcion','color' => 'success', 'icono' => 'heroicon-o-clipboard-document-check'],
-            ['nombre' => 'Retirado',    'tipo' => 'inscripcion','color' => 'warning', 'icono' => 'heroicon-o-arrow-left-circle'],
-            ['nombre' => 'Aprobado',    'tipo' => 'inscripcion','color' => 'success', 'icono' => 'heroicon-o-check-badge'],
-            ['nombre' => 'Reprobado',   'tipo' => 'inscripcion','color' => 'danger',  'icono' => 'heroicon-o-x-mark'],
-            ['nombre' => 'Abierto',     'tipo' => 'grupo',      'color' => 'info',    'icono' => 'heroicon-o-lock-open'],
-            ['nombre' => 'En Curso',    'tipo' => 'grupo',      'color' => 'success', 'icono' => 'heroicon-o-play-circle'],
-            ['nombre' => 'Cerrado',     'tipo' => 'grupo',      'color' => 'warning', 'icono' => 'heroicon-o-lock-closed'],
-            ['nombre' => 'Finalizado',  'tipo' => 'grupo',      'color' => 'gray',    'icono' => 'heroicon-o-archive-box'],
-            ['nombre' => 'Pendiente',   'tipo' => 'preinscripcion','color' => 'warning','icono' => 'heroicon-o-clock'],
-            ['nombre' => 'Aprobado',    'tipo' => 'preinscripcion','color' => 'success','icono' => 'heroicon-o-check'],
-            ['nombre' => 'Rechazado',   'tipo' => 'preinscripcion','color' => 'danger', 'icono' => 'heroicon-o-x-circle'],
-            ['nombre' => 'Activo',      'tipo' => 'usuario',       'color' => 'success','icono' => 'heroicon-o-check-circle'],
-            ['nombre' => 'Inactivo',    'tipo' => 'usuario',       'color' => 'danger', 'icono' => 'heroicon-o-x-circle'],
-            ['nombre' => 'Suspendido',  'tipo' => 'usuario',       'color' => 'warning','icono' => 'heroicon-o-no-symbol'],
+            ['nombre' => 'Activo',     'tipo' => 'estudiante',     'color' => 'success', 'icono' => 'heroicon-o-check-circle'],
+            ['nombre' => 'Inactivo',   'tipo' => 'estudiante',     'color' => 'danger',  'icono' => 'heroicon-o-x-circle'],
+            ['nombre' => 'Egresado',   'tipo' => 'estudiante',     'color' => 'info',    'icono' => 'heroicon-o-academic-cap'],
+            ['nombre' => 'Activo',     'tipo' => 'profesor',       'color' => 'success', 'icono' => 'heroicon-o-check-circle'],
+            ['nombre' => 'Inactivo',   'tipo' => 'profesor',       'color' => 'danger',  'icono' => 'heroicon-o-x-circle'],
+            ['nombre' => 'Inscrito',   'tipo' => 'inscripcion',    'color' => 'success', 'icono' => 'heroicon-o-clipboard-document-check'],
+            ['nombre' => 'Retirado',   'tipo' => 'inscripcion',    'color' => 'warning', 'icono' => 'heroicon-o-arrow-left-circle'],
+            ['nombre' => 'Aprobado',   'tipo' => 'inscripcion',    'color' => 'success', 'icono' => 'heroicon-o-check-badge'],
+            ['nombre' => 'Reprobado',  'tipo' => 'inscripcion',    'color' => 'danger',  'icono' => 'heroicon-o-x-mark'],
+            ['nombre' => 'Abierto',    'tipo' => 'grupo',          'color' => 'info',    'icono' => 'heroicon-o-lock-open'],
+            ['nombre' => 'En Curso',   'tipo' => 'grupo',          'color' => 'success', 'icono' => 'heroicon-o-play-circle'],
+            ['nombre' => 'Cerrado',    'tipo' => 'grupo',          'color' => 'warning', 'icono' => 'heroicon-o-lock-closed'],
+            ['nombre' => 'Finalizado', 'tipo' => 'grupo',          'color' => 'gray',    'icono' => 'heroicon-o-archive-box'],
+            ['nombre' => 'Pendiente',  'tipo' => 'preinscripcion', 'color' => 'warning', 'icono' => 'heroicon-o-clock'],
+            ['nombre' => 'Aprobado',   'tipo' => 'preinscripcion', 'color' => 'success', 'icono' => 'heroicon-o-check'],
+            ['nombre' => 'Rechazado',  'tipo' => 'preinscripcion', 'color' => 'danger',  'icono' => 'heroicon-o-x-circle'],
+            ['nombre' => 'Activo',     'tipo' => 'usuario',        'color' => 'success', 'icono' => 'heroicon-o-check-circle'],
+            ['nombre' => 'Inactivo',   'tipo' => 'usuario',        'color' => 'danger',  'icono' => 'heroicon-o-x-circle'],
+            ['nombre' => 'Suspendido', 'tipo' => 'usuario',        'color' => 'warning', 'icono' => 'heroicon-o-no-symbol'],
         ];
 
         $estados = [];
@@ -77,356 +89,427 @@ class SistemaBaseSeeder extends Seeder
             $estados[$data['tipo'] . '.' . $data['nombre']] = $estado;
         }
 
-        // ── Año académico ──────────────────────────────────────────────────
+        // ── Año académico ──────────────────────────────────────────────────────
         $anio = Anio::firstOrCreate(
             ['nombre' => '2026'],
             ['fecha_inicio' => '2026-02-02', 'fecha_fin' => '2026-11-30', 'activo' => true]
         );
 
-        // ── Períodos ───────────────────────────────────────────────────────
+        // ── Períodos ───────────────────────────────────────────────────────────
         $periodo1 = Periodo::firstOrCreate(
             ['nombre' => 'Primer Trimestre 2026', 'anio_id' => $anio->id],
-            ['fecha_inicio' => '2026-02-02', 'fecha_fin' => '2026-04-24', 'activo' => true]
+            ['fecha_inicio' => '2026-02-02', 'fecha_fin' => '2026-04-25', 'activo' => false]
         );
         $periodo2 = Periodo::firstOrCreate(
             ['nombre' => 'Segundo Trimestre 2026', 'anio_id' => $anio->id],
-            ['fecha_inicio' => '2026-04-27', 'fecha_fin' => '2026-07-24', 'activo' => false]
+            ['fecha_inicio' => '2026-04-28', 'fecha_fin' => '2026-07-25', 'activo' => true]
         );
         $periodo3 = Periodo::firstOrCreate(
             ['nombre' => 'Tercer Trimestre 2026', 'anio_id' => $anio->id],
-            ['fecha_inicio' => '2026-07-27', 'fecha_fin' => '2026-11-30', 'activo' => false]
+            ['fecha_inicio' => '2026-07-28', 'fecha_fin' => '2026-11-30', 'activo' => false]
         );
 
-        // ── Períodos de evaluación ─────────────────────────────────────────
+        // ── Períodos de evaluación ─────────────────────────────────────────────
         $pe1 = PeriodosEvaluacion::firstOrCreate(
-            ['nombre' => 'Evaluación Trimestre 1', 'periodo_id' => $periodo1->id],
-            ['fecha_inicio' => '2026-02-02', 'fecha_fin' => '2026-04-24', 'porcentaje' => 33.33]
+            ['nombre' => 'Primer Parcial',  'periodo_id' => $periodo1->id],
+            ['fecha_inicio' => '2026-02-02', 'fecha_fin' => '2026-04-25', 'porcentaje' => 33.33]
         );
         $pe2 = PeriodosEvaluacion::firstOrCreate(
-            ['nombre' => 'Evaluación Trimestre 2', 'periodo_id' => $periodo2->id],
-            ['fecha_inicio' => '2026-04-27', 'fecha_fin' => '2026-07-24', 'porcentaje' => 33.33]
+            ['nombre' => 'Segundo Parcial', 'periodo_id' => $periodo2->id],
+            ['fecha_inicio' => '2026-04-28', 'fecha_fin' => '2026-07-25', 'porcentaje' => 33.33]
         );
         $pe3 = PeriodosEvaluacion::firstOrCreate(
-            ['nombre' => 'Evaluación Trimestre 3', 'periodo_id' => $periodo3->id],
-            ['fecha_inicio' => '2026-07-27', 'fecha_fin' => '2026-11-30', 'porcentaje' => 33.34]
+            ['nombre' => 'Examen Final',    'periodo_id' => $periodo3->id],
+            ['fecha_inicio' => '2026-07-28', 'fecha_fin' => '2026-11-30', 'porcentaje' => 33.34]
         );
 
-        // ── Carreras ───────────────────────────────────────────────────────
+        // ── Carreras ───────────────────────────────────────────────────────────
         $carreraComp = Carrera::firstOrCreate(
             ['nombre' => 'Técnico en Computación'],
-            ['descripcion' => 'Carrera técnica en sistemas informáticos y redes.', 'duracion_anios' => 3]
+            ['descripcion' => 'Formación en sistemas informáticos, redes y desarrollo de software orientada al mercado laboral boliviano.', 'duracion_anios' => 3]
         );
         $carreraElec = Carrera::firstOrCreate(
             ['nombre' => 'Técnico en Electricidad'],
-            ['descripcion' => 'Carrera técnica en instalaciones eléctricas industriales.', 'duracion_anios' => 3]
+            ['descripcion' => 'Capacitación en instalaciones eléctricas residenciales, industriales y sistemas de automatización eléctrica.', 'duracion_anios' => 3]
+        );
+        $carreraMec = Carrera::firstOrCreate(
+            ['nombre' => 'Técnico en Mecánica Automotriz'],
+            ['descripcion' => 'Diagnóstico, mantenimiento y reparación de vehículos de combustión interna y sistemas electrónicos automotrices.', 'duracion_anios' => 3]
         );
 
-        // ── Cursos ─────────────────────────────────────────────────────────
-        $cursoRedes = Curso::firstOrCreate(
-            ['nombre' => 'Redes de Computadoras', 'carrera_id' => $carreraComp->id],
-            ['descripcion' => 'Fundamentos y configuración de redes LAN/WAN.', 'creditos' => 4]
-        );
-        $cursoProg = Curso::firstOrCreate(
-            ['nombre' => 'Programación I', 'carrera_id' => $carreraComp->id],
-            ['descripcion' => 'Introducción a la programación con Python.', 'creditos' => 5]
-        );
-        $cursoSO = Curso::firstOrCreate(
-            ['nombre' => 'Sistemas Operativos', 'carrera_id' => $carreraComp->id],
-            ['descripcion' => 'Administración de sistemas Linux y Windows Server.', 'creditos' => 4]
-        );
-        $cursoDB = Curso::firstOrCreate(
-            ['nombre' => 'Base de Datos', 'carrera_id' => $carreraComp->id],
-            ['descripcion' => 'Diseño y administración de bases de datos relacionales.', 'creditos' => 4]
-        );
+        // ── Cursos — Computación ───────────────────────────────────────────────
+        $cursoRedes   = Curso::firstOrCreate(['nombre' => 'Redes de Computadoras',  'carrera_id' => $carreraComp->id], ['descripcion' => 'Fundamentos de redes LAN/WAN, protocolos TCP/IP, subnetting y configuración de routers y switches Cisco.', 'creditos' => 4]);
+        $cursoProg1   = Curso::firstOrCreate(['nombre' => 'Programación I',          'carrera_id' => $carreraComp->id], ['descripcion' => 'Introducción a la programación estructurada con Python. Lógica, funciones, listas y manejo de archivos.', 'creditos' => 5]);
+        $cursoProg2   = Curso::firstOrCreate(['nombre' => 'Programación II',         'carrera_id' => $carreraComp->id], ['descripcion' => 'Programación orientada a objetos, patrones de diseño MVC y desarrollo de aplicaciones de escritorio.', 'creditos' => 5]);
+        $cursoSO      = Curso::firstOrCreate(['nombre' => 'Sistemas Operativos',     'carrera_id' => $carreraComp->id], ['descripcion' => 'Administración de Linux Ubuntu Server y Windows Server, virtualización con VirtualBox.', 'creditos' => 4]);
+        $cursoDB      = Curso::firstOrCreate(['nombre' => 'Base de Datos',           'carrera_id' => $carreraComp->id], ['descripcion' => 'Diseño relacional, normalización hasta 3FN, SQL avanzado y administración de PostgreSQL.', 'creditos' => 4]);
+        $cursoSegInfo = Curso::firstOrCreate(['nombre' => 'Seguridad Informática',   'carrera_id' => $carreraComp->id], ['descripcion' => 'Criptografía, ethical hacking, hardening de servidores y normativas de seguridad de la información.', 'creditos' => 4]);
 
-        // ── Plan curricular ────────────────────────────────────────────────
-        $plan = PlanCurricular::firstOrCreate(
+        // ── Cursos — Electricidad ──────────────────────────────────────────────
+        $cursoCirc    = Curso::firstOrCreate(['nombre' => 'Circuitos Eléctricos',        'carrera_id' => $carreraElec->id], ['descripcion' => 'Leyes de Kirchhoff, teoremas de Thevenin y Norton, análisis de circuitos AC/DC con instrumentos de medición.', 'creditos' => 5]);
+        $cursoInstal  = Curso::firstOrCreate(['nombre' => 'Instalaciones Residenciales', 'carrera_id' => $carreraElec->id], ['descripcion' => 'Normativa eléctrica boliviana NB 777, diseño y montaje de instalaciones domiciliarias e industriales.', 'creditos' => 4]);
+        $cursoMotores = Curso::firstOrCreate(['nombre' => 'Motores Eléctricos',          'carrera_id' => $carreraElec->id], ['descripcion' => 'Tipos de motores monofásicos y trifásicos, mantenimiento preventivo y variadores de frecuencia.', 'creditos' => 4]);
+        $cursoAuto    = Curso::firstOrCreate(['nombre' => 'Automatización Industrial',   'carrera_id' => $carreraElec->id], ['descripcion' => 'Programación de PLCs Allen-Bradley y Siemens S7, SCADA, sensores y control de procesos industriales.', 'creditos' => 5]);
+
+        // ── Cursos — Mecánica Automotriz ───────────────────────────────────────
+        $cursoMecBas  = Curso::firstOrCreate(['nombre' => 'Mecánica Básica',                 'carrera_id' => $carreraMec->id], ['descripcion' => 'Herramientas de taller, materiales, torques de apriete y fundamentos del motor de combustión interna.', 'creditos' => 4]);
+        $cursoMotor   = Curso::firstOrCreate(['nombre' => 'Motor de Combustión Interna',     'carrera_id' => $carreraMec->id], ['descripcion' => 'Ciclos termodinámicos Otto y Diesel, sistemas de alimentación, encendido electrónico y distribución.', 'creditos' => 5]);
+        $cursoFreno   = Curso::firstOrCreate(['nombre' => 'Sistemas de Frenos y Dirección',  'carrera_id' => $carreraMec->id], ['descripcion' => 'ABS, frenos de disco y tambor, alineación computarizada, balanceo dinámico y geometría de dirección.', 'creditos' => 4]);
+        $cursoElecAut = Curso::firstOrCreate(['nombre' => 'Electricidad Automotriz',         'carrera_id' => $carreraMec->id], ['descripcion' => 'Sistemas eléctricos del vehículo, diagnóstico OBD-II con scanner, sensores, actuadores y CAN BUS.', 'creditos' => 4]);
+
+        // ── Planes curriculares ────────────────────────────────────────────────
+        $planComp = PlanCurricular::firstOrCreate(
             ['nombre' => 'Plan 2026 - Computación', 'carrera_id' => $carreraComp->id],
-            ['anio_id' => $anio->id, 'descripcion' => 'Plan curricular vigente para el ciclo 2026.', 'vigente' => true]
+            ['anio_id' => $anio->id, 'descripcion' => 'Plan curricular vigente para el ciclo 2026. Énfasis en redes, programación y bases de datos.', 'vigente' => true]
         );
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planComp->id, 'curso_id' => $cursoProg1->id],   ['semestre' => 1, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planComp->id, 'curso_id' => $cursoRedes->id],   ['semestre' => 1, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planComp->id, 'curso_id' => $cursoProg2->id],   ['semestre' => 2, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planComp->id, 'curso_id' => $cursoSO->id],      ['semestre' => 2, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planComp->id, 'curso_id' => $cursoDB->id],      ['semestre' => 3, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planComp->id, 'curso_id' => $cursoSegInfo->id], ['semestre' => 3, 'obligatorio' => false]);
 
-        CursoPlan::firstOrCreate(['plan_curricular_id' => $plan->id, 'curso_id' => $cursoRedes->id], ['semestre' => 1, 'obligatorio' => true]);
-        CursoPlan::firstOrCreate(['plan_curricular_id' => $plan->id, 'curso_id' => $cursoProg->id],  ['semestre' => 1, 'obligatorio' => true]);
-        CursoPlan::firstOrCreate(['plan_curricular_id' => $plan->id, 'curso_id' => $cursoSO->id],   ['semestre' => 2, 'obligatorio' => true]);
-        CursoPlan::firstOrCreate(['plan_curricular_id' => $plan->id, 'curso_id' => $cursoDB->id],   ['semestre' => 3, 'obligatorio' => true]);
+        $planElec = PlanCurricular::firstOrCreate(
+            ['nombre' => 'Plan 2026 - Electricidad', 'carrera_id' => $carreraElec->id],
+            ['anio_id' => $anio->id, 'descripcion' => 'Plan curricular vigente 2026. Formación en instalaciones y automatización eléctrica.', 'vigente' => true]
+        );
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planElec->id, 'curso_id' => $cursoCirc->id],    ['semestre' => 1, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planElec->id, 'curso_id' => $cursoInstal->id],  ['semestre' => 1, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planElec->id, 'curso_id' => $cursoMotores->id], ['semestre' => 2, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planElec->id, 'curso_id' => $cursoAuto->id],    ['semestre' => 3, 'obligatorio' => true]);
 
-        // ── Aulas ──────────────────────────────────────────────────────────
-        $aula1 = Aula::firstOrCreate(
-            ['nombre' => 'Aula 101', 'colegio_id' => $colegio->id],
-            ['capacidad' => 30, 'ubicacion' => 'Bloque A, Piso 1']
+        $planMec = PlanCurricular::firstOrCreate(
+            ['nombre' => 'Plan 2026 - Mecánica Automotriz', 'carrera_id' => $carreraMec->id],
+            ['anio_id' => $anio->id, 'descripcion' => 'Plan curricular vigente 2026. Formación integral en mecánica, frenos y diagnóstico electrónico automotriz.', 'vigente' => true]
         );
-        $aula2 = Aula::firstOrCreate(
-            ['nombre' => 'Laboratorio 201', 'colegio_id' => $colegio->id],
-            ['capacidad' => 20, 'ubicacion' => 'Bloque B, Piso 2']
-        );
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planMec->id, 'curso_id' => $cursoMecBas->id],  ['semestre' => 1, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planMec->id, 'curso_id' => $cursoMotor->id],   ['semestre' => 2, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planMec->id, 'curso_id' => $cursoFreno->id],   ['semestre' => 2, 'obligatorio' => true]);
+        CursoPlan::firstOrCreate(['plan_curricular_id' => $planMec->id, 'curso_id' => $cursoElecAut->id], ['semestre' => 3, 'obligatorio' => true]);
 
-        // ── Personas ───────────────────────────────────────────────────────
-        $personaAdmin = Persona::firstOrCreate(
-            ['ci' => '10000001'],
-            [
-                'nombre'          => 'Carlos',
-                'apellido'        => 'Administrador',
-                'fecha_nacimiento' => '1985-03-15',
-                'genero'          => 'Masculino',
-                'telefono'        => '70000001',
-                'email'           => 'admin@mtp.edu.bo',
-                'direccion'       => 'La Paz, Bolivia',
-            ]
-        );
-        $personaProfesor = Persona::firstOrCreate(
-            ['ci' => '10000002'],
-            [
-                'nombre'          => 'Juan',
-                'apellido'        => 'Mamani',
-                'fecha_nacimiento' => '1980-07-20',
-                'genero'          => 'Masculino',
-                'telefono'        => '70000002',
-                'email'           => 'juan.mamani@mtp.edu.bo',
-                'direccion'       => 'La Paz, Bolivia',
-            ]
-        );
-        $personaEstudiante = Persona::firstOrCreate(
-            ['ci' => '10000003'],
-            [
-                'nombre'          => 'María',
-                'apellido'        => 'Quispe',
-                'fecha_nacimiento' => '2003-11-05',
-                'genero'          => 'Femenino',
-                'telefono'        => '70000003',
-                'email'           => 'maria.quispe@mtp.edu.bo',
-                'direccion'       => 'El Alto, Bolivia',
-            ]
-        );
-        $personaEstudiante2 = Persona::firstOrCreate(
-            ['ci' => '10000004'],
-            [
-                'nombre'          => 'Carlos',
-                'apellido'        => 'Condori',
-                'fecha_nacimiento' => '2004-05-12',
-                'genero'          => 'Masculino',
-                'telefono'        => '70000004',
-                'email'           => 'carlos.condori@mtp.edu.bo',
-                'direccion'       => 'Cochabamba, Bolivia',
-            ]
-        );
-        $personaProfesor2 = Persona::firstOrCreate(
-            ['ci' => '10000005'],
-            [
-                'nombre'          => 'Patricia',
-                'apellido'        => 'López',
-                'fecha_nacimiento' => '1982-09-10',
-                'genero'          => 'Femenino',
-                'telefono'        => '70000005',
-                'email'           => 'patricia.lopez@mtp.edu.bo',
-                'direccion'       => 'La Paz, Bolivia',
-            ]
-        );
+        // ── Aulas ──────────────────────────────────────────────────────────────
+        $aula1 = Aula::firstOrCreate(['nombre' => 'Aula 101', 'colegio_id' => $colegio->id],
+            ['capacidad' => 35, 'ubicacion' => 'Bloque A, Piso 1 — Aula teórica con pizarra y proyector']);
+        $aula2 = Aula::firstOrCreate(['nombre' => 'Laboratorio Informática', 'colegio_id' => $colegio->id],
+            ['capacidad' => 20, 'ubicacion' => 'Bloque B, Piso 2 — 20 PCs con Linux/Windows dual boot y acceso a internet']);
+        $aula3 = Aula::firstOrCreate(['nombre' => 'Taller Eléctrico', 'colegio_id' => $colegio->id],
+            ['capacidad' => 18, 'ubicacion' => 'Bloque C, Planta baja — Panel de instalaciones trifásico y banco de medición']);
+        $aula4 = Aula::firstOrCreate(['nombre' => 'Taller Mecánico', 'colegio_id' => $colegio->id],
+            ['capacidad' => 15, 'ubicacion' => 'Bloque D, Planta baja — 3 vehículos de práctica, fosa de revisión y elevador hidráulico']);
+        $aula5 = Aula::firstOrCreate(['nombre' => 'Aula 102', 'colegio_id' => $colegio->id],
+            ['capacidad' => 30, 'ubicacion' => 'Bloque A, Piso 1 — Aula teórica secundaria']);
 
-        // ── Usuarios ───────────────────────────────────────────────────────
-        $userAdmin = User::firstOrCreate(
-            ['email' => 'admin@mtp.edu.bo'],
-            [
-                'name'       => 'Carlos Administrador',
-                'password'   => Hash::make('password'),
-                'persona_id' => $personaAdmin->id,
-            ]
-        );
+        // ── Persona — Administrador ────────────────────────────────────────────
+        $personaAdmin = Persona::firstOrCreate(['ci' => '10000001'], [
+            'nombre'           => 'Carlos',
+            'apellido'         => 'Administrador',
+            'fecha_nacimiento' => '1980-03-15',
+            'genero'           => 'Masculino',
+            'telefono'         => '70100001',
+            'email'            => 'admin@mtp.edu.bo',
+            'direccion'        => 'La Paz, Sopocachi',
+        ]);
+
+        $userAdmin = User::firstOrCreate(['email' => 'admin@mtp.edu.bo'], [
+            'name'       => 'Carlos Administrador',
+            'password'   => Hash::make('password'),
+            'persona_id' => $personaAdmin->id,
+            'estado_id'  => $estados['usuario.Activo']->id,
+        ]);
         $userAdmin->assignRole($roleSuperAdmin);
 
-        $userProfesor = User::firstOrCreate(
-            ['email' => 'juan.mamani@mtp.edu.bo'],
-            [
-                'name'       => 'Juan Mamani',
-                'password'   => Hash::make('password'),
-                'persona_id' => $personaProfesor->id,
-            ]
-        );
-        $userProfesor->assignRole($roleProfesor);
+        // ── Personas — Profesores ──────────────────────────────────────────────
+        $profRawData = [
+            ['ci' => '20100001', 'nombre' => 'Juan',     'apellido' => 'Mamani Quispe',  'fecha_nacimiento' => '1978-07-20', 'genero' => 'Masculino', 'telefono' => '70200001', 'email' => 'juan.mamani@mtp.edu.bo',      'direccion' => 'La Paz, Miraflores',       'titulo' => 'Ing. en Sistemas',            'especialidad' => 'Redes y Telecomunicaciones'],
+            ['ci' => '20100002', 'nombre' => 'Patricia', 'apellido' => 'López Flores',   'fecha_nacimiento' => '1982-09-10', 'genero' => 'Femenino',  'telefono' => '70200002', 'email' => 'patricia.lopez@mtp.edu.bo',   'direccion' => 'La Paz, Sopocachi',        'titulo' => 'Lic. en Informática',         'especialidad' => 'Programación y Bases de Datos'],
+            ['ci' => '20100003', 'nombre' => 'Roberto',  'apellido' => 'Flores Condori', 'fecha_nacimiento' => '1975-04-25', 'genero' => 'Masculino', 'telefono' => '70200003', 'email' => 'roberto.flores@mtp.edu.bo',   'direccion' => 'El Alto, Ciudad Satélite', 'titulo' => 'Técnico Superior Eléctrico',  'especialidad' => 'Instalaciones Eléctricas Industriales'],
+            ['ci' => '20100004', 'nombre' => 'Carmen',   'apellido' => 'Vargas Huanca',  'fecha_nacimiento' => '1985-11-08', 'genero' => 'Femenino',  'telefono' => '70200004', 'email' => 'carmen.vargas@mtp.edu.bo',    'direccion' => 'La Paz, San Pedro',        'titulo' => 'Ing. Electrónica',            'especialidad' => 'Automatización y Control Industrial'],
+            ['ci' => '20100005', 'nombre' => 'Diego',    'apellido' => 'Huanca Limachi', 'fecha_nacimiento' => '1979-02-14', 'genero' => 'Masculino', 'telefono' => '70200005', 'email' => 'diego.huanca@mtp.edu.bo',     'direccion' => 'La Paz, Villa Fátima',     'titulo' => 'Técnico Superior Mecánico',   'especialidad' => 'Mecánica Automotriz y Diagnóstico Electrónico'],
+        ];
 
-        $userEstudiante = User::firstOrCreate(
-            ['email' => 'maria.quispe@mtp.edu.bo'],
-            [
-                'name'       => 'María Quispe',
-                'password'   => Hash::make('password'),
-                'persona_id' => $personaEstudiante->id,
-            ]
-        );
-        $userEstudiante->assignRole($roleEstudiante);
+        $profesores = [];
+        foreach ($profRawData as $data) {
+            $persona = Persona::firstOrCreate(['ci' => $data['ci']], [
+                'nombre' => $data['nombre'], 'apellido' => $data['apellido'],
+                'fecha_nacimiento' => $data['fecha_nacimiento'], 'genero' => $data['genero'],
+                'telefono' => $data['telefono'], 'email' => $data['email'], 'direccion' => $data['direccion'],
+            ]);
 
-        $userEstudiante2 = User::firstOrCreate(
-            ['email' => 'carlos.condori@mtp.edu.bo'],
-            [
-                'name'       => 'Carlos Condori',
+            $user = User::firstOrCreate(['email' => $data['email']], [
+                'name'       => "{$data['nombre']} {$data['apellido']}",
                 'password'   => Hash::make('password'),
-                'persona_id' => $personaEstudiante2->id,
-            ]
-        );
-        $userEstudiante2->assignRole($roleEstudiante);
+                'persona_id' => $persona->id,
+                'estado_id'  => $estados['usuario.Activo']->id,
+            ]);
+            $user->assignRole($roleProfesor);
 
-        $userProfesor2 = User::firstOrCreate(
-            ['email' => 'patricia.lopez@mtp.edu.bo'],
-            [
-                'name'       => 'Patricia López',
-                'password'   => Hash::make('password'),
-                'persona_id' => $personaProfesor2->id,
-            ]
-        );
-        $userProfesor2->assignRole($roleProfesor);
-
-        // ── Profesor ───────────────────────────────────────────────────────
-        $profesor = Profesor::firstOrCreate(
-            ['persona_id' => $personaProfesor->id],
-            [
-                'titulo'      => 'Ing. en Sistemas',
-                'especialidad' => 'Redes y Telecomunicaciones',
+            $profesores[] = Profesor::firstOrCreate(['persona_id' => $persona->id], [
+                'titulo'      => $data['titulo'],
+                'especialidad' => $data['especialidad'],
                 'estado_id'   => $estados['profesor.Activo']->id,
-            ]
-        );
-        $profesor2 = Profesor::firstOrCreate(
-            ['persona_id' => $personaProfesor2->id],
-            [
-                'titulo'      => 'Lic. en Informática',
-                'especialidad' => 'Programación y Desarrollo',
-                'estado_id'   => $estados['profesor.Activo']->id,
-            ]
-        );
+            ]);
+        }
 
-        // ── Estudiante ─────────────────────────────────────────────────────
-        $estudiante = Estudiante::firstOrCreate(
-            ['persona_id' => $personaEstudiante->id],
-            [
-                'carrera_id'   => $carreraComp->id,
-                'codigo'       => 'EST-2026-001',
-                'anio_ingreso' => 2026,
-                'estado_id'    => $estados['estudiante.Activo']->id,
-            ]
-        );
-        $estudiante2 = Estudiante::firstOrCreate(
-            ['persona_id' => $personaEstudiante2->id],
-            [
-                'carrera_id'   => $carreraComp->id,
-                'codigo'       => 'EST-2026-002',
-                'anio_ingreso' => 2026,
-                'estado_id'    => $estados['estudiante.Activo']->id,
-            ]
-        );
+        // ── Personas — Estudiantes ─────────────────────────────────────────────
+        $estRawData = [
+            // [ci, nombre, apellido, nacimiento, genero, tel, email, dir, carrera, anio_ingreso, anio_estudio, colegio_origen, codigo]
+            ['30100001', 'María',     'Quispe Condori',  '2004-11-05', 'Femenino',  '76300001', 'maria.quispe@mtp.edu.bo',      'El Alto, Villa Adela',     $carreraComp, 2026, 1, 'Unidad Educativa Max Paredes',       'EST-2026-0001'],
+            ['30100002', 'Carlos',    'Condori Mamani',  '2005-05-12', 'Masculino', '76300002', 'carlos.condori@mtp.edu.bo',    'Cochabamba, Quillacollo',  $carreraComp, 2026, 1, 'Colegio Nacional Bolivia',           'EST-2026-0002'],
+            ['30100003', 'Ana Lucía', 'Flores Tito',     '2003-08-22', 'Femenino',  '76300003', 'ana.flores@mtp.edu.bo',        'La Paz, El Tejar',         $carreraComp, 2025, 2, 'Colegio Nacional Ayacucho',          'EST-2025-0001'],
+            ['30100004', 'Fernando',  'Apaza Choque',    '2003-03-18', 'Masculino', '76300004', 'fernando.apaza@mtp.edu.bo',    'La Paz, Chasquipampa',     $carreraComp, 2024, 3, 'Unidad Educativa Simón Bolívar',     'EST-2024-0001'],
+            ['30100005', 'Lucía',     'Torrico Aguilar', '2005-09-30', 'Femenino',  '76300005', 'lucia.torrico@mtp.edu.bo',     'Oruro, Ciudad Nueva',      $carreraElec, 2026, 1, 'Colegio Técnico Humanístico',        'EST-2026-0003'],
+            ['30100006', 'Rodrigo',   'Zenteno Vargas',  '2004-01-07', 'Masculino', '76300006', 'rodrigo.zenteno@mtp.edu.bo',   'La Paz, Periférica',       $carreraElec, 2025, 2, 'Unidad Educativa 6 de Agosto',       'EST-2025-0002'],
+            ['30100007', 'Elena',     'Camacho Rojas',   '2004-06-15', 'Femenino',  '76300007', 'elena.camacho@mtp.edu.bo',     'La Paz, Achumani',         $carreraElec, 2024, 3, 'Colegio Nacional Bolivia',           'EST-2024-0002'],
+            ['30100008', 'Miguel',    'Poma Callisaya',  '2005-12-03', 'Masculino', '76300008', 'miguel.poma@mtp.edu.bo',       'El Alto, Senkata',         $carreraMec,  2026, 1, 'Unidad Educativa San Francisco',     'EST-2026-0004'],
+            ['30100009', 'Valeria',   'Marca Huarachi',  '2004-04-20', 'Femenino',  '76300009', 'valeria.marca@mtp.edu.bo',     'La Paz, Mallasa',          $carreraMec,  2025, 2, 'Colegio Técnico Humanístico',        'EST-2025-0003'],
+            ['30100010', 'José Luis', 'Soria Quisbert',  '2004-07-11', 'Masculino', '76300010', 'jose.soria@mtp.edu.bo',        'La Paz, Alto Obrajes',     $carreraMec,  2024, 3, 'Unidad Educativa Inti Raymi',        'EST-2024-0003'],
+        ];
 
-        // ── Grupo ──────────────────────────────────────────────────────────
-        $grupo = Grupo::firstOrCreate(
-            ['nombre' => 'Grupo A', 'curso_id' => $cursoRedes->id, 'anio_id' => $anio->id],
-            [
-                'periodo_id'  => $periodo1->id,
-                'cupo_maximo' => 25,
-                'estado_id'   => $estados['grupo.En Curso']->id,
-            ]
-        );
-        $grupoB = Grupo::firstOrCreate(
-            ['nombre' => 'Grupo B', 'curso_id' => $cursoProg->id, 'anio_id' => $anio->id],
-            [
-                'periodo_id'  => $periodo1->id,
-                'cupo_maximo' => 25,
-                'estado_id'   => $estados['grupo.En Curso']->id,
-            ]
-        );
+        $estudiantes = [];
+        foreach ($estRawData as $data) {
+            [$ci, $nombre, $apellido, $nacimiento, $genero, $telefono, $email, $dir, $carrera, $anioIngreso, $anioEstudio, $colegioOrigen, $codigo] = $data;
 
-        // ── Grupo Aula (horario) ───────────────────────────────────────────
-        GrupoAula::firstOrCreate(
-            ['grupo_id' => $grupo->id, 'aula_id' => $aula2->id, 'dia_semana' => 'Lunes'],
-            ['hora_inicio' => '08:00', 'hora_fin' => '10:00']
-        );
-        GrupoAula::firstOrCreate(
-            ['grupo_id' => $grupo->id, 'aula_id' => $aula2->id, 'dia_semana' => 'Miércoles'],
-            ['hora_inicio' => '08:00', 'hora_fin' => '10:00']
-        );
-        GrupoAula::firstOrCreate(
-            ['grupo_id' => $grupoB->id, 'aula_id' => $aula1->id, 'dia_semana' => 'Martes'],
-            ['hora_inicio' => '10:30', 'hora_fin' => '12:30']
-        );
-        GrupoAula::firstOrCreate(
-            ['grupo_id' => $grupoB->id, 'aula_id' => $aula1->id, 'dia_semana' => 'Jueves'],
-            ['hora_inicio' => '10:30', 'hora_fin' => '12:30']
-        );
+            $persona = Persona::firstOrCreate(['ci' => $ci], [
+                'nombre' => $nombre, 'apellido' => $apellido,
+                'fecha_nacimiento' => $nacimiento, 'genero' => $genero,
+                'telefono' => $telefono, 'email' => $email, 'direccion' => $dir,
+            ]);
 
-        // ── Profesor Grupo ─────────────────────────────────────────────────
-        ProfesorGrupo::firstOrCreate(
-            ['profesor_id' => $profesor->id, 'grupo_id' => $grupo->id],
-            ['rol' => 'titular']
-        );
-        ProfesorGrupo::firstOrCreate(
-            ['profesor_id' => $profesor2->id, 'grupo_id' => $grupoB->id],
-            ['rol' => 'titular']
-        );
+            $user = User::firstOrCreate(['email' => $email], [
+                'name'       => "{$nombre} {$apellido}",
+                'password'   => Hash::make('password'),
+                'persona_id' => $persona->id,
+                'estado_id'  => $estados['usuario.Activo']->id,
+            ]);
+            $user->assignRole($roleEstudiante);
 
-        // ── Preinscripción ─────────────────────────────────────────────────
-        Preinscripcion::firstOrCreate(
-            ['persona_id' => $personaEstudiante->id, 'carrera_id' => $carreraComp->id],
-            [
-                'anio_id'         => $anio->id,
-                'fecha_solicitud' => '2026-01-15',
-                'estado_id'       => $estados['preinscripcion.Aprobado']->id,
-                'observacion'     => 'Documentación completa. Aprobada.',
-            ]
-        );
+            $estudiantes[] = Estudiante::firstOrCreate(['persona_id' => $persona->id], [
+                'carrera_id'     => $carrera->id,
+                'codigo'         => $codigo,
+                'anio_ingreso'   => $anioIngreso,
+                'anio_estudio'   => $anioEstudio,
+                'colegio_origen' => $colegioOrigen,
+                'estado_id'      => $estados['estudiante.Activo']->id,
+            ]);
+        }
 
-        // ── Inscripción ────────────────────────────────────────────────────
-        $inscripcion = InscripcionProduccion::firstOrCreate(
-            ['estudiante_id' => $estudiante->id, 'grupo_id' => $grupo->id],
-            [
-                'fecha_inscripcion' => '2026-02-02',
-                'estado_id'         => $estados['inscripcion.Inscrito']->id,
-                'observacion'       => null,
-            ]
-        );
-        $inscripcion2 = InscripcionProduccion::firstOrCreate(
-            ['estudiante_id' => $estudiante2->id, 'grupo_id' => $grupoB->id],
-            [
-                'fecha_inscripcion' => '2026-02-02',
-                'estado_id'         => $estados['inscripcion.Inscrito']->id,
-                'observacion'       => null,
-            ]
-        );
+        // ── Grupos ─────────────────────────────────────────────────────────────
+        $grupoRedesA   = Grupo::firstOrCreate(['nombre' => 'Redes A',       'curso_id' => $cursoRedes->id,   'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 20, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoProg1A   = Grupo::firstOrCreate(['nombre' => 'Prog. I - A',   'curso_id' => $cursoProg1->id,   'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 20, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoProg2A   = Grupo::firstOrCreate(['nombre' => 'Prog. II - A',  'curso_id' => $cursoProg2->id,   'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 18, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoSOA      = Grupo::firstOrCreate(['nombre' => 'SO - A',        'curso_id' => $cursoSO->id,      'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 18, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoDBA      = Grupo::firstOrCreate(['nombre' => 'BD - A',        'curso_id' => $cursoDB->id,      'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 15, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoCircA    = Grupo::firstOrCreate(['nombre' => 'Circuitos A',   'curso_id' => $cursoCirc->id,    'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 18, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoMotoresA = Grupo::firstOrCreate(['nombre' => 'Motores A',     'curso_id' => $cursoMotores->id, 'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 16, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoAutoA    = Grupo::firstOrCreate(['nombre' => 'Automatiz. A',  'curso_id' => $cursoAuto->id,    'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 14, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoMecBasA  = Grupo::firstOrCreate(['nombre' => 'Mec. Básica A', 'curso_id' => $cursoMecBas->id,  'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 15, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoMotorA   = Grupo::firstOrCreate(['nombre' => 'Motor - A',     'curso_id' => $cursoMotor->id,   'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 15, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoFrenoA   = Grupo::firstOrCreate(['nombre' => 'Frenos - A',    'curso_id' => $cursoFreno->id,   'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 14, 'estado_id' => $estados['grupo.En Curso']->id]);
 
-        // ── Calificaciones ─────────────────────────────────────────────────
-        Calificacion::firstOrCreate(
-            ['inscripcion_id' => $inscripcion->id, 'periodo_evaluacion_id' => $pe1->id],
-            ['valor' => 72.50, 'observacion' => 'Buen desempeño en prácticas.']
-        );
-        Calificacion::firstOrCreate(
-            ['inscripcion_id' => $inscripcion->id, 'periodo_evaluacion_id' => $pe2->id],
-            ['valor' => 68.00, 'observacion' => null]
-        );
-        Calificacion::firstOrCreate(
-            ['inscripcion_id' => $inscripcion2->id, 'periodo_evaluacion_id' => $pe1->id],
-            ['valor' => 85.00, 'observacion' => 'Excelente participación en clase.']
-        );
-        Calificacion::firstOrCreate(
-            ['inscripcion_id' => $inscripcion2->id, 'periodo_evaluacion_id' => $pe2->id],
-            ['valor' => 90.00, 'observacion' => 'Proyecto muy bien documentado.']
-        );
+        // ── Horarios (GrupoAula) ───────────────────────────────────────────────
+        $horarios = [
+            [$grupoRedesA,   $aula2, 'Lunes',     '08:00', '10:00'],
+            [$grupoRedesA,   $aula2, 'Miércoles', '08:00', '10:00'],
+            [$grupoProg1A,   $aula2, 'Martes',    '10:30', '12:30'],
+            [$grupoProg1A,   $aula2, 'Jueves',    '10:30', '12:30'],
+            [$grupoProg2A,   $aula2, 'Lunes',     '14:00', '16:00'],
+            [$grupoProg2A,   $aula2, 'Viernes',   '14:00', '16:00'],
+            [$grupoSOA,      $aula1, 'Martes',    '08:00', '10:00'],
+            [$grupoSOA,      $aula1, 'Jueves',    '08:00', '10:00'],
+            [$grupoDBA,      $aula2, 'Miércoles', '14:00', '16:00'],
+            [$grupoDBA,      $aula2, 'Viernes',   '08:00', '10:00'],
+            [$grupoCircA,    $aula3, 'Lunes',     '08:00', '10:30'],
+            [$grupoCircA,    $aula3, 'Miércoles', '08:00', '10:30'],
+            [$grupoMotoresA, $aula3, 'Martes',    '14:00', '16:30'],
+            [$grupoMotoresA, $aula3, 'Jueves',    '14:00', '16:30'],
+            [$grupoAutoA,    $aula3, 'Viernes',   '08:00', '11:00'],
+            [$grupoMecBasA,  $aula4, 'Lunes',     '14:00', '17:00'],
+            [$grupoMecBasA,  $aula4, 'Miércoles', '14:00', '17:00'],
+            [$grupoMotorA,   $aula4, 'Martes',    '08:00', '11:00'],
+            [$grupoMotorA,   $aula4, 'Jueves',    '08:00', '11:00'],
+            [$grupoFrenoA,   $aula4, 'Viernes',   '14:00', '17:00'],
+        ];
+        foreach ($horarios as [$grupo, $aula, $dia, $hi, $hf]) {
+            GrupoAula::firstOrCreate(
+                ['grupo_id' => $grupo->id, 'aula_id' => $aula->id, 'dia_semana' => $dia],
+                ['hora_inicio' => $hi, 'hora_fin' => $hf]
+            );
+        }
 
+        // ── Profesor → Grupo ───────────────────────────────────────────────────
+        $asignaciones = [
+            [$profesores[0], $grupoRedesA,   'titular'],
+            [$profesores[0], $grupoSOA,      'titular'],
+            [$profesores[1], $grupoProg1A,   'titular'],
+            [$profesores[1], $grupoProg2A,   'titular'],
+            [$profesores[1], $grupoDBA,      'titular'],
+            [$profesores[2], $grupoCircA,    'titular'],
+            [$profesores[2], $grupoMotoresA, 'titular'],
+            [$profesores[3], $grupoAutoA,    'titular'],
+            [$profesores[4], $grupoMecBasA,  'titular'],
+            [$profesores[4], $grupoMotorA,   'titular'],
+            [$profesores[4], $grupoFrenoA,   'titular'],
+        ];
+        foreach ($asignaciones as [$profesor, $grupo, $rol]) {
+            ProfesorGrupo::firstOrCreate(
+                ['profesor_id' => $profesor->id, 'grupo_id' => $grupo->id],
+                ['rol' => $rol]
+            );
+        }
+
+        // ── Preinscripciones ───────────────────────────────────────────────────
+        $preinsData = [
+            [0, $carreraComp, 'Aprobado',  '2026-01-10', 'Documentación completa. Expediente académico sobresaliente. Nota bachillerato 85/100.'],
+            [1, $carreraComp, 'Aprobado',  '2026-01-12', 'Aprobada. Bachiller con distinción del colegio Max Paredes.'],
+            [4, $carreraElec, 'Aprobado',  '2026-01-15', 'Perfil técnico adecuado. Presenta certificado de taller en electrónica básica.'],
+            [7, $carreraMec,  'Aprobado',  '2026-01-18', 'Presenta certificado de bachiller con distinción. Interés previo en mecánica.'],
+            [2, $carreraComp, 'Pendiente', '2026-01-20', 'Pendiente verificación de título de bachillerato.'],
+        ];
+        foreach ($preinsData as [$estIdx, $carrera, $estadoNom, $fecha, $obs]) {
+            $persona = Persona::where('ci', $estRawData[$estIdx][0])->first();
+            if ($persona) {
+                Preinscripcion::firstOrCreate(
+                    ['persona_id' => $persona->id, 'carrera_id' => $carrera->id],
+                    [
+                        'anio_id'         => $anio->id,
+                        'fecha_solicitud' => $fecha,
+                        'estado_id'       => $estados['preinscripcion.' . $estadoNom]->id,
+                        'observacion'     => $obs,
+                    ]
+                );
+            }
+        }
+
+        // ── Inscripciones + Calificaciones ────────────────────────────────────
+        // [est_idx, grupo, estado_insc, [[pe, valor, observacion], ...]]
+        $inscData = [
+            // ── Computación Año 1 ──────────────────────────────────────────
+            [0, $grupoRedesA, 'Inscrito', [
+                [$pe1, 78.50, 'Participación activa en laboratorio de cableado estructurado. Buen manejo del comandos Cisco IOS.'],
+                [$pe2, 74.00, 'Buen desempeño en configuración de routers. Necesita mejorar en subnetting variable (VLSM).'],
+            ]],
+            [0, $grupoProg1A, 'Inscrito', [
+                [$pe1, 82.00, 'Excelente comprensión de estructuras de datos y manejo de listas. Proyecto entregado a tiempo.'],
+                [$pe2, 85.50, null],
+            ]],
+            [1, $grupoRedesA, 'Inscrito', [
+                [$pe1, 65.00, 'Necesita reforzar conceptos de subnetting y modelo OSI. Se recomienda práctica adicional en laboratorio.'],
+                [$pe2, 70.00, 'Mejoró notablemente en el segundo parcial. Configuración de VLAN correcta.'],
+            ]],
+            [1, $grupoProg1A, 'Inscrito', [
+                [$pe1, 58.00, 'Dificultades con estructuras de control y recursividad. Se recomienda práctica extra con ejercicios básicos.'],
+                [$pe2, 63.00, 'Leve mejora. Aún necesita reforzar funciones con parámetros.'],
+            ]],
+            // ── Computación Año 2 ──────────────────────────────────────────
+            [2, $grupoProg2A, 'Inscrito', [
+                [$pe1, 88.00, 'Proyecto de POO muy bien estructurado. Implementación correcta de herencia y polimorfismo.'],
+                [$pe2, 91.50, 'Destacó en el desarrollo de aplicaciones con patrón MVC. Código limpio y documentado.'],
+                [$pe3, 85.00, 'Examen final aprobado con distinción. Proyecto final: gestión de inventario en Python.'],
+            ]],
+            [2, $grupoSOA, 'Inscrito', [
+                [$pe1, 76.00, null],
+                [$pe2, 80.00, 'Administración de servidor Linux Ubuntu Server sin errores. Correcta configuración de SSH y firewall.'],
+            ]],
+            // ── Computación Año 3 ──────────────────────────────────────────
+            [3, $grupoDBA, 'Inscrito', [
+                [$pe1, 92.00, 'Diseño de base de datos normalizada hasta 3FN. Diagrama entidad-relación impecable.'],
+                [$pe2, 89.00, 'Consultas SQL optimizadas con índices, vistas materializadas y procedimientos almacenados en PostgreSQL.'],
+                [$pe3, 94.00, 'Mejor calificación del grupo en examen final. Proyecto: sistema de facturación con triggers y roles.'],
+            ]],
+            // ── Electricidad Año 1 ─────────────────────────────────────────
+            [4, $grupoCircA, 'Inscrito', [
+                [$pe1, 71.00, 'Buen manejo del osciloscopio y multímetro digital. Correcta aplicación de ley de Ohm en circuitos mixtos.'],
+                [$pe2, 68.00, 'Dificultades en análisis de circuitos AC con capacitores e inductores. Requiere refuerzo en fasores.'],
+            ]],
+            // ── Electricidad Año 2 ─────────────────────────────────────────
+            [5, $grupoMotoresA, 'Inscrito', [
+                [$pe1, 84.00, 'Correcto diagnóstico de fallas en motores trifásicos mediante medición de aislamiento y bobinas.'],
+                [$pe2, 87.50, 'Excelente práctica de mantenimiento preventivo de motor. Correcta programación del variador de frecuencia.'],
+            ]],
+            // ── Electricidad Año 3 ─────────────────────────────────────────
+            [6, $grupoAutoA, 'Inscrito', [
+                [$pe1, 90.00, 'Programación de PLC Allen-Bradley MicroLogix sin errores lógicos. Ladder y bloques funcionales correctos.'],
+                [$pe2, 88.00, null],
+                [$pe3, 92.50, 'Proyecto de automatización de planta industrial con SCADA WonderWare. Mejor proyecto del curso.'],
+            ]],
+            // ── Mecánica Año 1 ─────────────────────────────────────────────
+            [7, $grupoMecBasA, 'Inscrito', [
+                [$pe1, 69.00, null],
+                [$pe2, 73.00, 'Mejoró en identificación de herramientas y torques de apriete según especificaciones del fabricante.'],
+            ]],
+            // ── Mecánica Año 2 ─────────────────────────────────────────────
+            [8, $grupoMotorA, 'Inscrito', [
+                [$pe1, 77.00, 'Desmontaje y armado de motor 4 cilindros correcto. Medición de holguras dentro de tolerancia.'],
+                [$pe2, 80.00, 'Diagnóstico de fallas por compresión y chispa. Correcta identificación de culata deformada.'],
+            ]],
+            [8, $grupoFrenoA, 'Inscrito', [
+                [$pe1, 82.00, 'Ajuste de frenos de tambor según especificaciones. Sangrado del sistema hidráulico correcto.'],
+                [$pe2, 79.00, null],
+            ]],
+            // ── Mecánica Año 3 ─────────────────────────────────────────────
+            [9, $grupoMotorA, 'Inscrito', [
+                [$pe1, 95.00, 'Mejor desempeño del grupo. Diagnóstico electrónico avanzado con scanner OBD-II y osciloscopio automotriz.'],
+                [$pe2, 93.00, 'Proyecto de reparación completa de motor documentado impecablemente. Informe técnico profesional.'],
+                [$pe3, 96.00, 'Calificación más alta de todos los grupos este año académico. Examen teórico-práctico sobresaliente.'],
+            ]],
+            [9, $grupoFrenoA, 'Inscrito', [
+                [$pe1, 91.00, 'Alineación computarizada y balanceo dinámico realizados sin observaciones. Geometría de dirección perfecta.'],
+                [$pe2, 89.50, 'Diagnóstico y reparación de sistema ABS. Correcta interpretación de códigos de falla.'],
+            ]],
+        ];
+
+        foreach ($inscData as [$estIdx, $grupo, $estadoNom, $calificaciones]) {
+            $inscripcion = InscripcionProduccion::firstOrCreate(
+                ['estudiante_id' => $estudiantes[$estIdx]->id, 'grupo_id' => $grupo->id],
+                [
+                    'fecha_inscripcion' => '2026-02-03',
+                    'anio_estudio'      => $estudiantes[$estIdx]->anio_estudio,
+                    'estado_id'         => $estados['inscripcion.' . $estadoNom]->id,
+                    'observacion'       => null,
+                ]
+            );
+
+            foreach ($calificaciones as [$pe, $valor, $obs]) {
+                Calificacion::firstOrCreate(
+                    ['inscripcion_id' => $inscripcion->id, 'periodo_evaluacion_id' => $pe->id],
+                    ['valor' => $valor, 'observacion' => $obs]
+                );
+            }
+        }
+
+        // ── Resumen ────────────────────────────────────────────────────────────
+        $this->command->info('');
         $this->command->info('✓ SistemaBaseSeeder completado.');
         $this->command->table(
-            ['Usuario', 'Email', 'Contraseña', 'Rol'],
+            ['Rol', 'Email', 'Contraseña'],
             [
-                ['Carlos Administrador', 'admin@mtp.edu.bo',           'password', 'super_admin'],
-                ['Juan Mamani',          'juan.mamani@mtp.edu.bo',      'password', 'Profesor'],
-                ['Patricia López',       'patricia.lopez@mtp.edu.bo',   'password', 'Profesor'],
-                ['María Quispe',         'maria.quispe@mtp.edu.bo',     'password', 'Estudiante'],
-                ['Carlos Condori',       'carlos.condori@mtp.edu.bo',   'password', 'Estudiante'],
+                ['super_admin', 'admin@mtp.edu.bo',          'password'],
+                ['Profesor',    'juan.mamani@mtp.edu.bo',    'password'],
+                ['Profesor',    'patricia.lopez@mtp.edu.bo', 'password'],
+                ['Profesor',    'roberto.flores@mtp.edu.bo', 'password'],
+                ['Profesor',    'carmen.vargas@mtp.edu.bo',  'password'],
+                ['Profesor',    'diego.huanca@mtp.edu.bo',   'password'],
+                ['Estudiante',  'maria.quispe@mtp.edu.bo',   'password'],
+                ['Estudiante',  'carlos.condori@mtp.edu.bo', 'password'],
+                ['Estudiante',  'ana.flores@mtp.edu.bo',     'password'],
+                ['Estudiante',  'fernando.apaza@mtp.edu.bo', 'password'],
+                ['Estudiante',  'lucia.torrico@mtp.edu.bo',  'password'],
+                ['Estudiante',  'rodrigo.zenteno@mtp.edu.bo','password'],
+                ['Estudiante',  'elena.camacho@mtp.edu.bo',  'password'],
+                ['Estudiante',  'miguel.poma@mtp.edu.bo',    'password'],
+                ['Estudiante',  'valeria.marca@mtp.edu.bo',  'password'],
+                ['Estudiante',  'jose.soria@mtp.edu.bo',     'password'],
             ]
         );
-        
         $this->command->info('');
         $this->command->line('📊 Datos creados:');
-        $this->command->line('  • Roles: 3 (super_admin, Profesor, Estudiante)');
-        $this->command->line('  • Colegio: 1 | Aulas: 2');
-        $this->command->line('  • Carreras: 2 | Cursos: 4 | Planes: 1');
-        $this->command->line('  • Año académico: 1 | Períodos: 3 (trimestres) | Períodos de evaluación: 3');
-        $this->command->line('  • Estados: 19 (por tipo: estudiante, profesor, inscripción, grupo, preinscripción, usuario)');
-        $this->command->line('  • Usuarios: 5 (1 admin, 2 profesores, 2 estudiantes)');
-        $this->command->line('  • Grupos: 2 | Horarios: 4');
-        $this->command->line('  • Inscripciones: 2 | Calificaciones: 4');
+        $this->command->line('  • Roles: 3 | Colegio: 1 | Aulas: 5 | Estados: 19');
+        $this->command->line('  • Carreras: 3 | Cursos: 14 | Planes curriculares: 3');
+        $this->command->line('  • Año académico: 1 | Períodos: 3 | Períodos evaluación: 3');
+        $this->command->line('  • Profesores: 5 | Estudiantes: 10 (años 1, 2, 3 en las 3 carreras)');
+        $this->command->line('  • Grupos: 11 | Horarios: 20 | Inscripciones: 15 | Calificaciones: ~35');
+        $this->command->line('  • Preinscripciones: 5');
         $this->command->line('');
-        $this->command->line('✅ El sistema está listo para usar. Accede a http://localhost:8000/sistema');
+        $this->command->line('✅ Accede en http://localhost:8000/sistema');
     }
 }

@@ -9,8 +9,9 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
+use App\Filament\Actions\AiGenerateAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
@@ -28,11 +29,13 @@ class CursosRelationManager extends RelationManager
                 TextInput::make('nombre')
                     ->required()
                     ->maxLength(255),
-                Textarea::make('descripcion')
+                MarkdownEditor::make('descripcion')
                     ->label('Descripción')
                     ->nullable()
-                    ->rows(2)
-                    ->columnSpanFull(),
+                    ->columnSpanFull()
+                    ->hintActions([
+                        AiGenerateAction::forField('descripcion', 'descripción del curso', 'Ej: Descripción y objetivos del curso para esta carrera...'),
+                    ]),
                 TextInput::make('creditos')
                     ->label('Créditos')
                     ->numeric()

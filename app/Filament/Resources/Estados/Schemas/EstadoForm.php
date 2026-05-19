@@ -31,7 +31,7 @@ class EstadoForm
                     ]),
                 Section::make('Configuración visual')
                     ->description('Apariencia del estado en el sistema')
-                    ->icon('heroicon-o-palette')
+                    ->icon('heroicon-o-swatch')
                     ->columns(2)
                     ->schema([
                         ColorPicker::make('color')

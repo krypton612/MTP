@@ -16,6 +16,7 @@ class InscripcionProduccion extends Model
         'estudiante_id',
         'grupo_id',
         'fecha_inscripcion',
+        'anio_estudio',
         'estado_id',
         'observacion',
     ];
@@ -24,6 +25,7 @@ class InscripcionProduccion extends Model
     {
         return [
             'fecha_inscripcion' => 'date',
+            'anio_estudio'      => 'integer',
         ];
     }
 

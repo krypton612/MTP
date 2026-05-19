@@ -32,7 +32,35 @@ class MiPreinscripcion extends Page implements HasTable
 
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::ClipboardDocumentCheck;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Información';
+
     protected static ?int $navigationSort = 2;
+
+    protected ?string $heading = 'Mi Preinscripción';
+
+    public static function getNavigationBadge(): ?string
+    {
+        $personaId = auth()->user()?->persona_id;
+        if (! $personaId) {
+            return null;
+        }
+        $pendientes = \App\Models\Preinscripcion::where('persona_id', $personaId)
+            ->whereHas('estado', fn ($q) => $q->where('nombre', 'Pendiente'))
+            ->count();
+        return $pendientes > 0 ? (string) $pendientes : null;
+    }
+
+    public static function getNavigationBadgeColor(): string|array|null
+    {
+        return 'warning';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'Solicitudes pendientes de revisión';
+    }
+
+    protected ?string $subheading = 'Solicitudes de ingreso enviadas al MTP';
 
     protected function getHeaderActions(): array
     {
@@ -142,27 +170,37 @@ class MiPreinscripcion extends Page implements HasTable
                     ->label('Carrera')
                     ->searchable()
                     ->sortable()
-                    ->badge()
-                    ->color('primary'),
+                    ->weight('semibold')
+                    ->wrap(),
+
                 TextColumn::make('anio_estudio')
                     ->label('Año de estudio')
-                    ->formatStateUsing(fn ($state): string => match ((int) $state) {
+                    ->formatStateUsing(fn ($state): string => filled($state) ? match ((int) $state) {
                         1 => 'Primer Año',
                         2 => 'Segundo Año',
                         3 => 'Tercer Año',
                         default => "Año {$state}",
-                    }),
-                TextColumn::make('colegio_origen')
-                    ->label('Colegio de origen')
-                    ->limit(40)
-                    ->placeholder('—'),
+                    } : '—')
+                    ->badge()
+                    ->color(fn ($state): string => filled($state) ? match ((int) $state) {
+                        1 => 'info',
+                        2 => 'warning',
+                        3 => 'success',
+                        default => 'gray',
+                    } : 'gray'),
+
                 TextColumn::make('anio.nombre')
                     ->label('Año académico')
-                    ->sortable(),
+                    ->sortable()
+                    ->badge()
+                    ->color('gray'),
+
                 TextColumn::make('fecha_solicitud')
                     ->label('Solicitud')
                     ->date('d/m/Y')
-                    ->sortable(),
+                    ->sortable()
+                    ->icon('heroicon-m-calendar-days'),
+
                 TextColumn::make('estado.nombre')
                     ->label('Estado')
                     ->badge()
@@ -172,7 +210,17 @@ class MiPreinscripcion extends Page implements HasTable
                         'Pendiente' => 'warning',
                         default     => 'gray',
                     }),
+
+                TextColumn::make('colegio_origen')
+                    ->label('Colegio de origen')
+                    ->limit(40)
+                    ->placeholder('—')
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->defaultSort('created_at', 'desc');
+            ->defaultSort('created_at', 'desc')
+            ->striped()
+            ->emptyStateIcon('heroicon-o-clipboard-document-check')
+            ->emptyStateHeading('Sin solicitudes')
+            ->emptyStateDescription('Aún no has enviado ninguna solicitud de preinscripción.');
     }
 }

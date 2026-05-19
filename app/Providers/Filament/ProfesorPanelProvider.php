@@ -8,12 +8,12 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -29,8 +29,15 @@ class ProfesorPanelProvider extends PanelProvider
             ->id('profesor')
             ->path('profesor')
             ->login()
+            ->brandName('Portal Docente')
             ->colors([
                 'primary' => Color::Green,
+            ])
+            ->sidebarCollapsibleOnDesktop()
+            ->collapsibleNavigationGroups()
+            ->navigationGroups([
+                NavigationGroup::make('Docencia')
+                    ->icon('heroicon-o-academic-cap'),
             ])
             ->discoverResources(in: app_path('Filament/Profesor/Resources'), for: 'App\Filament\Profesor\Resources')
             ->discoverPages(in: app_path('Filament/Profesor/Pages'), for: 'App\Filament\Profesor\Pages')
@@ -40,9 +47,7 @@ class ProfesorPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Profesor/Widgets'), for: 'App\Filament\Profesor\Widgets')
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
             ])
-
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -56,8 +61,8 @@ class ProfesorPanelProvider extends PanelProvider
             ])
             ->databaseNotifications()
             ->plugins([
-                FilamentShieldPlugin::make()->navigationGroup('Roles y permisos') ,     
-                GlobalSearchModalPlugin::make()
+                FilamentShieldPlugin::make()->navigationGroup('Administración'),
+                GlobalSearchModalPlugin::make(),
             ])
             ->authMiddleware([
                 Authenticate::class,

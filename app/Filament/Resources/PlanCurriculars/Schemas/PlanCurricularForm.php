@@ -2,12 +2,13 @@
 
 namespace App\Filament\Resources\PlanCurriculars\Schemas;
 
-use Filament\Schemas\Components\Section;
+use App\Filament\Actions\AiGenerateAction;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
-use Filament\Schemas\Components\Tabs;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Schema;
 
@@ -50,13 +51,13 @@ class PlanCurricularForm
                             ->schema([
                                 Section::make()
                                     ->schema([
-                                        Textarea::make('descripcion')
+                                        MarkdownEditor::make('descripcion')
                                             ->label('Descripción')
                                             ->nullable()
-                                            ->rows(4)
-                                            ->autosize()
                                             ->columnSpanFull()
-                                            ->placeholder('Descripción general del plan curricular...'),
+                                            ->hintActions([
+                                                AiGenerateAction::forField('descripcion', 'descripción del plan curricular', 'Ej: Descripción del plan curricular 2026, estructura académica y materias incluidas...'),
+                                            ]),
                                     ]),
                             ]),
                         Tab::make('Vigencia')

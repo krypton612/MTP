@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Calificacions\Pages;
 use App\Filament\Resources\Calificacions\CalificacionResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
+use Filament\Schemas\Components\Tabs\Tab;
 
 class ListCalificacions extends ListRecords
 {
@@ -16,6 +17,19 @@ class ListCalificacions extends ListRecords
     {
         return [
             CreateAction::make(),
+        ];
+    }
+
+    public function getTabs(): array
+    {
+        return [
+            'todos' => Tab::make('Todos'),
+            'aprobados' => Tab::make('Aprobados')
+                ->icon('heroicon-o-check-circle')
+                ->query(fn ($query) => $query->where('calificacions.valor', '>=', 51)),
+            'reprobados' => Tab::make('Reprobados')
+                ->icon('heroicon-o-x-circle')
+                ->query(fn ($query) => $query->where('calificacions.valor', '<', 51)),
         ];
     }
 }

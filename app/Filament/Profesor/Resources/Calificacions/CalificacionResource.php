@@ -29,6 +29,31 @@ class CalificacionResource extends Resource
 
     protected static ?string $navigationLabel = 'Calificaciones';
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Docencia';
+
+    protected static ?int $navigationSort = 2;
+
+    public static function getNavigationBadge(): ?string
+    {
+        $user = auth()->user();
+        if (! $user?->persona_id) {
+            return null;
+        }
+        $profesor = Profesor::where('persona_id', $user->persona_id)->first();
+        if (! $profesor) {
+            return null;
+        }
+        $grupoIds = ProfesorGrupo::where('profesor_id', $profesor->id)->pluck('grupo_id');
+        $inscripcionIds = InscripcionProduccion::whereIn('grupo_id', $grupoIds)->pluck('id');
+        $count = Calificacion::whereIn('inscripcion_id', $inscripcionIds)->count();
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): string|array|null
+    {
+        return 'primary';
+    }
+
     public static function form(Schema $schema): Schema
     {
         return CalificacionForm::configure($schema);

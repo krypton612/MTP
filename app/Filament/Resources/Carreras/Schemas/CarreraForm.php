@@ -3,8 +3,9 @@
 namespace App\Filament\Resources\Carreras\Schemas;
 
 use Filament\Schemas\Components\Section;
+use App\Filament\Actions\AiGenerateAction;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
 class CarreraForm
@@ -37,13 +38,13 @@ class CarreraForm
                     ->icon('heroicon-o-document-text')
                     ->columns(1)
                     ->schema([
-                        Textarea::make('descripcion')
+                        MarkdownEditor::make('descripcion')
                             ->label('Descripción')
                             ->nullable()
-                            ->rows(4)
-                            ->autosize()
-                            ->placeholder('Descripción de los objetivos y contenidos de la carrera...')
-                            ->columnSpanFull(),
+                            ->columnSpanFull()
+                            ->hintActions([
+                                AiGenerateAction::forField('descripcion', 'descripción de la carrera', 'Ej: Descripción de la carrera de Técnico en Computación, objetivos y perfil profesional...'),
+                            ]),
                     ]),
             ]);
     }

@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Preinscripcions\Schemas;
 
+use App\Filament\Actions\AiGenerateAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Schema;
 
@@ -84,13 +85,13 @@ class PreinscripcionForm
                                         ->required()
                                         ->native(false)
                                         ->columnSpanFull(),
-                                    Textarea::make('observacion')
+                                    MarkdownEditor::make('observacion')
                                         ->label('Observaciones')
                                         ->nullable()
-                                        ->rows(3)
-                                        ->autosize()
                                         ->columnSpanFull()
-                                        ->placeholder('Observaciones o comentarios sobre la preinscripción...'),
+                                        ->hintActions([
+                                            AiGenerateAction::forField('observacion', 'observación de preinscripción', 'Ej: Observaciones sobre la solicitud de preinscripción, motivos o recomendaciones...'),
+                                        ]),
                                 ]),
                         ]),
                 ])

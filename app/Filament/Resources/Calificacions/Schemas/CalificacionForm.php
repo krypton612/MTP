@@ -4,8 +4,9 @@ namespace App\Filament\Resources\Calificacions\Schemas;
 
 use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Select;
+use App\Filament\Actions\AiGenerateAction;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
 class CalificacionForm
@@ -59,12 +60,13 @@ class CalificacionForm
                     ->icon('heroicon-o-pencil')
                     ->columns(1)
                     ->schema([
-                        Textarea::make('observacion')
+                        MarkdownEditor::make('observacion')
                             ->label('Observación')
                             ->nullable()
-                            ->rows(3)
-                            ->autosize()
-                            ->columnSpanFull(),
+                            ->columnSpanFull()
+                            ->hintActions([
+                                AiGenerateAction::forField('observacion', 'observación de calificación', 'Ej: Observaciones sobre el desempeño del estudiante en este parcial...'),
+                            ]),
                     ]),
             ]);
     }
