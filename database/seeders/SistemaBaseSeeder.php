@@ -263,6 +263,24 @@ class SistemaBaseSeeder extends Seeder
             ['30100008', 'Miguel',    'Poma Callisaya',  '2005-12-03', 'Masculino', '76300008', 'miguel.poma@mtp.edu.bo',       'El Alto, Senkata',         $carreraMec,  2026, 1, 'Unidad Educativa San Francisco',     'EST-2026-0004'],
             ['30100009', 'Valeria',   'Marca Huarachi',  '2004-04-20', 'Femenino',  '76300009', 'valeria.marca@mtp.edu.bo',     'La Paz, Mallasa',          $carreraMec,  2025, 2, 'Colegio Técnico Humanístico',        'EST-2025-0003'],
             ['30100010', 'José Luis', 'Soria Quisbert',  '2004-07-11', 'Masculino', '76300010', 'jose.soria@mtp.edu.bo',        'La Paz, Alto Obrajes',     $carreraMec,  2024, 3, 'Unidad Educativa Inti Raymi',        'EST-2024-0003'],
+            // Computación — año 1
+            ['30100011', 'Kevin',     'Mamani Flores',   '2005-06-20', 'Masculino', '76300011', 'kevin.mamani@mtp.edu.bo',     'El Alto, Alto Lima',       $carreraComp, 2026, 1, 'Colegio Nacional Bolivia',           'EST-2026-0005'],
+            ['30100012', 'Daniela',   'Choque Quispe',   '2005-03-14', 'Femenino',  '76300012', 'daniela.choque@mtp.edu.bo',   'La Paz, Cotahuma',         $carreraComp, 2026, 1, 'Unidad Educativa Franz Tamayo',      'EST-2026-0006'],
+            // Computación — año 2
+            ['30100013', 'Sebastián', 'Ticona Mamani',   '2004-09-25', 'Masculino', '76300013', 'sebastian.ticona@mtp.edu.bo', 'La Paz, Tembladerani',     $carreraComp, 2025, 2, 'Colegio Nacional Ayacucho',          'EST-2025-0004'],
+            // Computación — año 3
+            ['30100014', 'Lorena',    'Villca Mamani',   '2003-02-18', 'Femenino',  '76300014', 'lorena.villca@mtp.edu.bo',    'La Paz, Pura Pura',        $carreraComp, 2024, 3, 'Unidad Educativa Simón Bolívar',     'EST-2024-0004'],
+            // Electricidad — año 1
+            ['30100015', 'Héctor',    'Callisaya Marca', '2005-07-08', 'Masculino', '76300015', 'hector.callisaya@mtp.edu.bo', 'El Alto, Santiago II',     $carreraElec, 2026, 1, 'Colegio Técnico Humanístico',        'EST-2026-0007'],
+            // Electricidad — año 3
+            ['30100016', 'Pamela',    'Flores Aguilar',  '2003-05-27', 'Femenino',  '76300016', 'pamela.flores@mtp.edu.bo',    'La Paz, Sopocachi',        $carreraElec, 2024, 3, 'Unidad Educativa 6 de Agosto',       'EST-2024-0005'],
+            // Mecánica — año 1
+            ['30100017', 'Bruno',     'Limachi Condori', '2005-02-11', 'Masculino', '76300017', 'bruno.limachi@mtp.edu.bo',    'El Alto, Ciudad Satélite', $carreraMec,  2026, 1, 'Unidad Educativa San Francisco',     'EST-2026-0008'],
+            ['30100018', 'Jimena',    'Quispe Torrico',  '2005-10-05', 'Femenino',  '76300018', 'jimena.quispe@mtp.edu.bo',    'La Paz, Villa Fátima',     $carreraMec,  2026, 1, 'Colegio Nacional Bolivia',           'EST-2026-0009'],
+            // Mecánica — año 2
+            ['30100019', 'Natalia',   'Mamani Tito',     '2004-08-17', 'Femenino',  '76300019', 'natalia.mamani@mtp.edu.bo',   'La Paz, Achumani',         $carreraMec,  2025, 2, 'Colegio Técnico Humanístico',        'EST-2025-0006'],
+            // Mecánica — año 3
+            ['30100020', 'Omar',      'Ramos Choque',    '2003-12-09', 'Masculino', '76300020', 'omar.ramos@mtp.edu.bo',       'La Paz, Alto Obrajes',     $carreraMec,  2024, 3, 'Unidad Educativa Inti Raymi',        'EST-2024-0006'],
         ];
 
         $estudiantes = [];
@@ -305,6 +323,9 @@ class SistemaBaseSeeder extends Seeder
         $grupoMecBasA  = Grupo::firstOrCreate(['nombre' => 'Mec. Básica A', 'curso_id' => $cursoMecBas->id,  'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 15, 'estado_id' => $estados['grupo.En Curso']->id]);
         $grupoMotorA   = Grupo::firstOrCreate(['nombre' => 'Motor - A',     'curso_id' => $cursoMotor->id,   'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 15, 'estado_id' => $estados['grupo.En Curso']->id]);
         $grupoFrenoA   = Grupo::firstOrCreate(['nombre' => 'Frenos - A',    'curso_id' => $cursoFreno->id,   'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 14, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoSegInfoA = Grupo::firstOrCreate(['nombre' => 'Seg. Inf. A',  'curso_id' => $cursoSegInfo->id, 'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 15, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoInstalA  = Grupo::firstOrCreate(['nombre' => 'Instalac. A',  'curso_id' => $cursoInstal->id,  'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 16, 'estado_id' => $estados['grupo.En Curso']->id]);
+        $grupoElecAutA = Grupo::firstOrCreate(['nombre' => 'Elec. Aut. A', 'curso_id' => $cursoElecAut->id, 'anio_id' => $anio->id], ['periodo_id' => $periodo1->id, 'cupo_maximo' => 14, 'estado_id' => $estados['grupo.En Curso']->id]);
 
         // ── Horarios (GrupoAula) ───────────────────────────────────────────────
         $horarios = [
@@ -328,6 +349,12 @@ class SistemaBaseSeeder extends Seeder
             [$grupoMotorA,   $aula4, 'Martes',    '08:00', '11:00'],
             [$grupoMotorA,   $aula4, 'Jueves',    '08:00', '11:00'],
             [$grupoFrenoA,   $aula4, 'Viernes',   '14:00', '17:00'],
+            [$grupoSegInfoA, $aula2, 'Martes',    '14:00', '16:00'],
+            [$grupoSegInfoA, $aula2, 'Jueves',    '14:00', '16:00'],
+            [$grupoInstalA,  $aula3, 'Martes',    '08:00', '10:30'],
+            [$grupoInstalA,  $aula3, 'Jueves',    '08:00', '10:30'],
+            [$grupoElecAutA, $aula4, 'Lunes',     '08:00', '11:00'],
+            [$grupoElecAutA, $aula4, 'Miércoles', '08:00', '11:00'],
         ];
         foreach ($horarios as [$grupo, $aula, $dia, $hi, $hf]) {
             GrupoAula::firstOrCreate(
@@ -349,6 +376,9 @@ class SistemaBaseSeeder extends Seeder
             [$profesores[4], $grupoMecBasA,  'titular'],
             [$profesores[4], $grupoMotorA,   'titular'],
             [$profesores[4], $grupoFrenoA,   'titular'],
+            [$profesores[0], $grupoSegInfoA, 'titular'],
+            [$profesores[2], $grupoInstalA,  'titular'],
+            [$profesores[4], $grupoElecAutA, 'titular'],
         ];
         foreach ($asignaciones as [$profesor, $grupo, $rol]) {
             ProfesorGrupo::firstOrCreate(
@@ -364,6 +394,17 @@ class SistemaBaseSeeder extends Seeder
             [4, $carreraElec, 'Aprobado',  '2026-01-15', 'Perfil técnico adecuado. Presenta certificado de taller en electrónica básica.'],
             [7, $carreraMec,  'Aprobado',  '2026-01-18', 'Presenta certificado de bachiller con distinción. Interés previo en mecánica.'],
             [2, $carreraComp, 'Pendiente', '2026-01-20', 'Pendiente verificación de título de bachillerato.'],
+            // Nuevos estudiantes 2026
+            [10, $carreraComp, 'Aprobado',  '2026-01-14', 'Expediente completo. Bachiller con buenas calificaciones.'],
+            [11, $carreraComp, 'Aprobado',  '2026-01-16', 'Aprobada. Presenta interés demostrado en informática.'],
+            [12, $carreraComp, 'Aprobado',  '2025-01-08', 'Reingreso año 2. Expediente académico previo satisfactorio.'],
+            [13, $carreraComp, 'Aprobado',  '2024-01-20', 'Aprobada gestión 2024. Historial académico excelente.'],
+            [14, $carreraElec, 'Aprobado',  '2026-01-17', 'Perfil técnico adecuado. Interés previo en electricidad industrial.'],
+            [15, $carreraElec, 'Aprobado',  '2024-01-15', 'Aprobada gestión 2024. Historial en electricidad satisfactorio.'],
+            [16, $carreraMec,  'Aprobado',  '2026-01-19', 'Bachiller técnico con orientación mecánica. Documentación completa.'],
+            [17, $carreraMec,  'Aprobado',  '2026-01-21', 'Aprobada. Certificado de bachillerato verificado correctamente.'],
+            [18, $carreraMec,  'Aprobado',  '2025-01-10', 'Reingreso año 2. Expediente del año anterior aprobado.'],
+            [19, $carreraMec,  'Aprobado',  '2024-01-18', 'Aprobada gestión 2024. Expediente con distinción de bachillerato.'],
         ];
         foreach ($preinsData as [$estIdx, $carrera, $estadoNom, $fecha, $obs]) {
             $persona = Persona::where('ci', $estRawData[$estIdx][0])->first();
@@ -378,6 +419,50 @@ class SistemaBaseSeeder extends Seeder
                     ]
                 );
             }
+        }
+
+        // ── Preinscripciones rechazadas (solicitantes sin cuenta) ─────────────
+        $solicitantesRechazados = [
+            [
+                'ci' => '40100001', 'nombre' => 'Andrés',  'apellido' => 'Vargas Poma',
+                'fecha_nacimiento' => '2005-04-03', 'genero' => 'Masculino',
+                'telefono' => '76400001', 'email' => 'andres.vargas.sol@gmail.com', 'direccion' => 'Oruro, San Pedro',
+                'carrera' => $carreraComp,
+                'fecha_solicitud' => '2026-01-22',
+                'observacion' => 'Documentación incompleta. No presentó certificado de bachillerato original ni libreta de calificaciones.',
+            ],
+            [
+                'ci' => '40100002', 'nombre' => 'Gabriela', 'apellido' => 'Ramos Huarachi',
+                'fecha_nacimiento' => '2005-08-28', 'genero' => 'Femenino',
+                'telefono' => '76400002', 'email' => 'gabriela.ramos.sol@gmail.com', 'direccion' => 'La Paz, Miraflores',
+                'carrera' => $carreraMec,
+                'fecha_solicitud' => '2026-01-25',
+                'observacion' => 'Cupo agotado para Mecánica Automotriz en el turno solicitado. Se recomienda postular en siguiente gestión.',
+            ],
+            [
+                'ci' => '40100003', 'nombre' => 'Roberto',  'apellido' => 'Choque Mamani',
+                'fecha_nacimiento' => '2005-01-15', 'genero' => 'Masculino',
+                'telefono' => '76400003', 'email' => 'roberto.choque.sol@gmail.com', 'direccion' => 'El Alto, Ciudad Satélite',
+                'carrera' => $carreraElec,
+                'fecha_solicitud' => '2026-02-01',
+                'observacion' => 'Edad insuficiente. El solicitante no cumple la edad mínima de 17 años al inicio del ciclo lectivo.',
+            ],
+        ];
+        foreach ($solicitantesRechazados as $solicitante) {
+            $persona = Persona::firstOrCreate(['ci' => $solicitante['ci']], [
+                'nombre' => $solicitante['nombre'], 'apellido' => $solicitante['apellido'],
+                'fecha_nacimiento' => $solicitante['fecha_nacimiento'], 'genero' => $solicitante['genero'],
+                'telefono' => $solicitante['telefono'], 'email' => $solicitante['email'], 'direccion' => $solicitante['direccion'],
+            ]);
+            Preinscripcion::firstOrCreate(
+                ['persona_id' => $persona->id, 'carrera_id' => $solicitante['carrera']->id],
+                [
+                    'anio_id'         => $anio->id,
+                    'fecha_solicitud' => $solicitante['fecha_solicitud'],
+                    'estado_id'       => $estados['preinscripcion.Rechazado']->id,
+                    'observacion'     => $solicitante['observacion'],
+                ]
+            );
         }
 
         // ── Inscripciones + Calificaciones ────────────────────────────────────
@@ -456,6 +541,96 @@ class SistemaBaseSeeder extends Seeder
                 [$pe1, 91.00, 'Alineación computarizada y balanceo dinámico realizados sin observaciones. Geometría de dirección perfecta.'],
                 [$pe2, 89.50, 'Diagnóstico y reparación de sistema ABS. Correcta interpretación de códigos de falla.'],
             ]],
+            // ── Computación Año 1 — nuevos estudiantes ─────────────────────
+            [10, $grupoRedesA, 'Inscrito', [
+                [$pe1, 80.00, 'Buen desempeño inicial. Comprende el modelo OSI y protocolos básicos de comunicación.'],
+                [$pe2, 77.50, null],
+            ]],
+            [10, $grupoProg1A, 'Inscrito', [
+                [$pe1, 72.00, 'Comprende estructuras de control. Necesita mejorar en manejo de excepciones y errores.'],
+            ]],
+            [11, $grupoRedesA, 'Retirado', [
+                [$pe1, 55.00, 'Se retiró durante el segundo parcial por motivos personales. Solo rindió el primer parcial.'],
+            ]],
+            [11, $grupoProg1A, 'Inscrito', [
+                [$pe1, 81.00, 'Buena aptitud para la programación. Resuelve ejercicios de manera creativa con listas.'],
+                [$pe2, 84.00, 'Destaca en funciones y estructuras de datos. Proyecto de lista de tareas bien implementado.'],
+            ]],
+            // ── Computación Año 2 — nuevo estudiante ──────────────────────
+            [12, $grupoProg2A, 'Inscrito', [
+                [$pe1, 74.00, 'Comprende POO. Herencia correcta aunque con errores puntuales en sobrecarga de métodos.'],
+                [$pe2, 79.00, 'Mejoró en patrón MVC. Aplicación de escritorio funcional entregada sin errores.'],
+            ]],
+            [12, $grupoSOA, 'Inscrito', [
+                [$pe1, 71.00, null],
+                [$pe2, 68.00, 'Dificultades en configuración avanzada de Apache y Nginx. Se recomienda práctica adicional.'],
+            ]],
+            // ── Computación Año 3 — nuevos estudiantes ────────────────────
+            [13, $grupoDBA, 'Inscrito', [
+                [$pe1, 86.00, 'Diseño normalizado hasta 3FN correcto. Relaciones y claves foráneas bien definidas.'],
+                [$pe2, 88.00, 'Implementación de vistas e índices en PostgreSQL eficiente y bien documentada.'],
+            ]],
+            [13, $grupoSegInfoA, 'Inscrito', [
+                [$pe1, 79.00, 'Fundamentos de criptografía asimétrica comprendidos. Aplica buenas prácticas de hardening.'],
+                [$pe2, 82.00, 'Ejercicio de ethical hacking en entorno simulado completado con éxito y reporte correcto.'],
+            ]],
+            [3, $grupoSegInfoA, 'Inscrito', [
+                [$pe1, 91.00, 'Destacado en análisis de vulnerabilidades. Informe técnico de penetration testing muy completo.'],
+                [$pe2, 89.00, null],
+                [$pe3, 93.00, 'Mejor del grupo. Proyecto final: implementación de SIEM con alertas automatizadas en tiempo real.'],
+            ]],
+            // ── Electricidad Año 1 — nuevo estudiante ─────────────────────
+            [4, $grupoInstalA, 'Inscrito', [
+                [$pe1, 69.00, null],
+                [$pe2, 74.00, 'Mejoró en cálculo de conductores y protecciones. Maqueta de instalación residencial completa.'],
+            ]],
+            [14, $grupoCircA, 'Inscrito', [
+                [$pe1, 67.00, 'Comprende leyes de Kirchhoff. Necesita reforzar análisis de circuitos RC con capacitores.'],
+                [$pe2, 72.00, 'Laboratorio de fasores completado satisfactoriamente. Mejoró en análisis de señales AC.'],
+            ]],
+            [14, $grupoInstalA, 'Inscrito', [
+                [$pe1, 75.00, 'Buen manejo de normativa NB 777. Cálculo de cargas residenciales correcto.'],
+                [$pe2, 78.00, 'Tablero de distribución monofásico instalado correctamente dentro de norma.'],
+            ]],
+            // ── Electricidad Año 3 — nuevo estudiante ─────────────────────
+            [15, $grupoAutoA, 'Inscrito', [
+                [$pe1, 83.00, 'Programación de PLC Siemens S7-1200. Diagrama Ladder sin errores lógicos de control.'],
+                [$pe2, 85.00, 'Proyecto de banda transportadora con sensor de conteo implementado correctamente.'],
+                [$pe3, 87.00, 'HMI básico en WinCC para supervisión de planta funcional. Examen final aprobado con distinción.'],
+            ]],
+            // ── Mecánica Año 1 — nuevos estudiantes ───────────────────────
+            [16, $grupoMecBasA, 'Inscrito', [
+                [$pe1, 74.00, 'Buen manejo de herramientas de taller. Identifica torques y especificaciones del fabricante.'],
+                [$pe2, 77.00, 'Mejoró en lectura de manuales técnicos y uso de calibre vernier.'],
+            ]],
+            [17, $grupoMecBasA, 'Inscrito', [
+                [$pe1, 61.00, 'Necesita reforzar identificación de materiales y herramientas de precisión de taller.'],
+                [$pe2, 67.00, 'Mejora progresiva. Correcto uso del micrómetro y calibre vernier en la segunda evaluación.'],
+            ]],
+            // ── Mecánica Año 2 — nuevo estudiante ─────────────────────────
+            [18, $grupoMotorA, 'Inscrito', [
+                [$pe1, 80.00, 'Desmontaje de motor correcto. Medición de holguras dentro de tolerancia especificada.'],
+                [$pe2, 83.00, 'Diagnóstico de falla por compresión resuelto. Informe técnico claro y bien redactado.'],
+            ]],
+            [18, $grupoFrenoA, 'Inscrito', [
+                [$pe1, 76.00, null],
+                [$pe2, 79.00, 'Sangrado de frenos hidráulicos correcto. Ajuste de frenos de tambor según especificaciones.'],
+            ]],
+            // ── Mecánica Año 3 — nuevo estudiante + José Luis en ElecAut ──
+            [19, $grupoElecAutA, 'Inscrito', [
+                [$pe1, 88.00, 'Lectura de diagrama eléctrico del vehículo correcta. Diagnóstico con scanner OBD-II preciso.'],
+                [$pe2, 86.00, 'Identificación de fallas en sensores MAP y MAF. Interpretación de códigos DTC sin errores.'],
+                [$pe3, 90.00, 'Proyecto de diagnóstico eléctrico integral sobresaliente. Examen final aprobado con distinción.'],
+            ]],
+            [19, $grupoMotorA, 'Inscrito', [
+                [$pe1, 84.00, 'Reparación de culata y rectificado de válvulas documentados de manera correcta y detallada.'],
+                [$pe2, 87.00, 'Sincronización de distribución y ajuste de árbol de levas impecables. Prueba de compresión exitosa.'],
+            ]],
+            [9, $grupoElecAutA, 'Inscrito', [
+                [$pe1, 93.00, 'Diagnóstico avanzado con osciloscopio automotriz. Señales de sensores interpretadas sin errores.'],
+                [$pe2, 91.00, null],
+                [$pe3, 95.00, 'Mejor del grupo. Sistema CAN BUS analizado y falla identificada mediante diagnóstico diferencial.'],
+            ]],
         ];
 
         foreach ($inscData as [$estIdx, $grupo, $estadoNom, $calificaciones]) {
@@ -499,6 +674,16 @@ class SistemaBaseSeeder extends Seeder
                 ['Estudiante',  'miguel.poma@mtp.edu.bo',    'password'],
                 ['Estudiante',  'valeria.marca@mtp.edu.bo',  'password'],
                 ['Estudiante',  'jose.soria@mtp.edu.bo',     'password'],
+                ['Estudiante',  'kevin.mamani@mtp.edu.bo',   'password'],
+                ['Estudiante',  'daniela.choque@mtp.edu.bo', 'password'],
+                ['Estudiante',  'sebastian.ticona@mtp.edu.bo','password'],
+                ['Estudiante',  'lorena.villca@mtp.edu.bo',  'password'],
+                ['Estudiante',  'hector.callisaya@mtp.edu.bo','password'],
+                ['Estudiante',  'pamela.flores@mtp.edu.bo',  'password'],
+                ['Estudiante',  'bruno.limachi@mtp.edu.bo',  'password'],
+                ['Estudiante',  'jimena.quispe@mtp.edu.bo',  'password'],
+                ['Estudiante',  'natalia.mamani@mtp.edu.bo', 'password'],
+                ['Estudiante',  'omar.ramos@mtp.edu.bo',     'password'],
             ]
         );
         $this->command->info('');
@@ -506,9 +691,9 @@ class SistemaBaseSeeder extends Seeder
         $this->command->line('  • Roles: 3 | Colegio: 1 | Aulas: 5 | Estados: 19');
         $this->command->line('  • Carreras: 3 | Cursos: 14 | Planes curriculares: 3');
         $this->command->line('  • Año académico: 1 | Períodos: 3 | Períodos evaluación: 3');
-        $this->command->line('  • Profesores: 5 | Estudiantes: 10 (años 1, 2, 3 en las 3 carreras)');
-        $this->command->line('  • Grupos: 11 | Horarios: 20 | Inscripciones: 15 | Calificaciones: ~35');
-        $this->command->line('  • Preinscripciones: 5');
+        $this->command->line('  • Profesores: 5 | Estudiantes: 20 (años 1, 2, 3 en las 3 carreras)');
+        $this->command->line('  • Grupos: 14 | Horarios: 26 | Inscripciones: ~35 | Calificaciones: ~77');
+        $this->command->line('  • Preinscripciones: 18 (15 aprobadas, 1 pendiente, 3 rechazadas sin cuenta)');
         $this->command->line('');
         $this->command->line('✅ Accede en http://localhost:8000/sistema');
     }
